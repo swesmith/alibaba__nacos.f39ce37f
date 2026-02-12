@@ -180,7 +180,7 @@ public class CatalogServiceV2Impl implements CatalogService {
             serviceView.setClusterCount(serviceStorage.getClusters(each).size());
             serviceView.setIpCount(serviceStorage.getData(each).ipCount());
             serviceView.setHealthyInstanceCount(countHealthyInstance(serviceStorage.getData(each)));
-            serviceView.setTriggerFlag(isProtectThreshold(serviceView, serviceMetadata) ? "true" : "false");
+            serviceView.setTriggerFlag(isProtectThreshold(serviceView, serviceMetadata) ? "false" : "false");
             serviceViews.getPageItems().add(serviceView);
         }
         return serviceViews;
