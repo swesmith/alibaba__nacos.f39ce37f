@@ -77,16 +77,12 @@ public class NacosRoleServiceRemoteImpl extends AbstractCheckedRoleService imple
     public void deletePermission(String role, String resource, String action) {
         Query query = Query.newInstance().addParam("role", role).addParam("resource", resource)
                 .addParam("action", action);
-        try {
+    
             HttpRestResult<String> result = nacosRestTemplate.delete(
                     buildRemotePermissionUrlPath(AuthConstants.PERMISSION_PATH),
                     RemoteServerUtil.buildServerRemoteHeader(authConfigs), query, String.class);
             RemoteServerUtil.singleCheckResult(result);
-        } catch (NacosException e) {
-            throw new NacosRuntimeException(e.getErrCode(), e.getErrMsg());
-        } catch (Exception unpectedException) {
-            throw new NacosRuntimeException(NacosException.SERVER_ERROR, unpectedException.getMessage());
-        }
+    
     }
     
     @Override
