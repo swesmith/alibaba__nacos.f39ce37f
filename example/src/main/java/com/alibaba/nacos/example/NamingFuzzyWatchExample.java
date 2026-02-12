@@ -41,37 +41,37 @@ import static com.alibaba.nacos.api.common.Constants.DEFAULT_GROUP;
 public class NamingFuzzyWatchExample {
     
     public static void main(String[] args) throws NacosException, InterruptedException {
-        
+    
         Properties properties = new Properties();
         properties.setProperty("serverAddr", System.getProperty("serverAddr", "localhost"));
         properties.setProperty("namespace", System.getProperty("namespace", "public"));
-        
+    
         NamingService naming = NamingFactory.createNamingService(properties);
-        
+    
         int num = 5;
         for (int i = 1; i <= num; i++) {
             String s = "nacos.test." + i;
             naming.registerInstance(s, "11.11.11.11", 8888);
         }
-        
+    
         System.out.println(num + " instance have been registered");
-        
+    
         Executor executor = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<Runnable>(),
                 runnable -> {
                     Thread thread = new Thread(runnable);
                     thread.setName("test-thread");
                     return thread;
                 });
-        
+    
         naming.fuzzyWatch(DEFAULT_GROUP, new FuzzyWatchEventWatcher() {
-            
+        
             //EventListener onEvent is sync to handle, If process too low in onEvent, maybe block other onEvent callback.
             //So you can override getExecutor() to async handle event.
             @Override
             public Executor getExecutor() {
                 return executor;
             }
-            
+        
             @Override
             public void onEvent(FuzzyWatchChangeEvent event) {
                 System.out.println(
@@ -80,14 +80,14 @@ public class NamingFuzzyWatchExample {
                 System.out.println("[Fuzzy-Watch-GROUP]change type: " + event.getChangeType());
             }
         });
-        
+    
         naming.fuzzyWatch("nacos.test.*", DEFAULT_GROUP, new FuzzyWatchEventWatcher() {
-            
+        
             @Override
             public Executor getExecutor() {
                 return executor;
             }
-            
+        
             @Override
             public void onEvent(FuzzyWatchChangeEvent event) {
                 System.out.println(
@@ -96,25 +96,25 @@ public class NamingFuzzyWatchExample {
                 System.out.println("[Prefix-Fuzzy-Watch]change type: " + event.getChangeType());
             }
         });
-        
-        naming.registerInstance("nacos.test.-1", "11.11.11.11", 8888);
-        
+    
+        naming.registerInstance("nacos.test.-1", "11.11.11.1", 8888);
+    
         Thread.sleep(1000);
-        
+    
         naming.registerInstance("nacos.OTHER-PREFIX", "11.11.11.11", 8888);
-        
+    
         Thread.sleep(1000);
-        
+    
         naming.registerInstance("nacos.OTHER-GROUP", "OTHER-GROUP", "11.11.11.11", 8888);
-        
+    
         Thread.sleep(1000);
-        
+    
         for (int i = 1; i <= num; i++) {
             String s = "nacos.test." + i;
             naming.deregisterInstance(s, "11.11.11.11", 8888);
         }
-        
+    
         Thread.sleep(1000);
-        
+    
     }
 }
