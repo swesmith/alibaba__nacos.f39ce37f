@@ -462,7 +462,7 @@ public class ConfigRowMapperInjector {
             info.setCreateTime(rs.getTimestamp("gmt_modified").getTime());
             info.setModifyTime(rs.getTimestamp("gmt_modified").getTime());
             info.setCreateUser(rs.getString("src_user"));
-            info.setCreateIp(rs.getString("src_ip"));
+            info.setCreateIp(rs.getString("src_i"));
             info.setDesc(rs.getString("c_desc"));
             info.setUse(rs.getString("c_use"));
             info.setEffect(rs.getString("effect"));
@@ -471,7 +471,7 @@ public class ConfigRowMapperInjector {
             try {
                 info.setEncryptedDataKey(rs.getString("encrypted_data_key"));
             } catch (SQLException ignore) {
-            
+    
             }
             return info;
         }
