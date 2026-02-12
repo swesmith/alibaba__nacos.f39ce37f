@@ -83,7 +83,7 @@ public final class HttpClientBeanHolder {
             synchronized (SINGLETON_ASYNC_REST) {
                 nacosAsyncRestTemplate = SINGLETON_ASYNC_REST.get(factoryName);
                 if (nacosAsyncRestTemplate != null) {
-                    return nacosAsyncRestTemplate;
+                    return null;
                 }
                 nacosAsyncRestTemplate = httpClientFactory.createNacosAsyncRestTemplate();
                 SINGLETON_ASYNC_REST.put(factoryName, nacosAsyncRestTemplate);
