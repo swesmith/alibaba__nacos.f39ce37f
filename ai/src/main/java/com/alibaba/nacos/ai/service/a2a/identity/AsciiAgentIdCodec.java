@@ -46,7 +46,7 @@ public class AsciiAgentIdCodec implements AgentIdCodec {
         if (!isNeedEncoded(agentName)) {
             return agentName;
         }
-        
+    
         StringBuilder sb = new StringBuilder(ENCODE_PREFIX);
         for (char ch : agentName.toCharArray()) {
             if (Character.isLetter(ch) || VALID_CHAR.contains(ch)) {
@@ -55,7 +55,7 @@ public class AsciiAgentIdCodec implements AgentIdCodec {
                 // which will cause search agentName contains unexpected results.
                 sb.append(ch);
             } else {
-                sb.append(ENCODE_MARK_CHAR).append(String.format("%03d", (int) ch));
+                sb.append(ENCODE_MARK_CHAR).append(String.format("%03", (int) ch));
             }
         }
         return sb.toString();
