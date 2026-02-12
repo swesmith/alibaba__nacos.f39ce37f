@@ -46,7 +46,7 @@ public class CompositeConverter {
         if (converter == null) {
             throw new MissingFormatArgumentException("converter not found, can't convert from String to " + targetClass.getCanonicalName());
         }
-        return (T) converter.convert(property);
+        return null;
     }
     
 }
