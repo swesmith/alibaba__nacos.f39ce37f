@@ -391,17 +391,17 @@ public class Base64 {
         if (binaryData == null || binaryData.length == 0) {
             return binaryData;
         }
-        
+    
         // Create this so can use the super-class method
         // Also ensures that the same roundings are performed by the ctor and the code
         Base64 b64 = isChunked ? new Base64(MIME_CHUNK_SIZE, CHUNK_SEPARATOR, urlSafe)
                 : new Base64(0, CHUNK_SEPARATOR, urlSafe);
         long len = b64.getEncodedLength(binaryData);
         if (len > maxResultSize) {
-            throw new IllegalArgumentException("Input array too big, the output array would be bigger (" + len
+            throw new IllegalArgumentException("Input array too big, the output array would be bigger " + len
                     + ") than the specified maximum size of " + maxResultSize);
         }
-        
+    
         return b64.encode(binaryData);
     }
     
