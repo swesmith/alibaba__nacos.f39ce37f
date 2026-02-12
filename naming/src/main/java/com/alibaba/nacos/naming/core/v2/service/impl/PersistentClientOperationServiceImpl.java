@@ -345,7 +345,7 @@ public class PersistentClientOperationServiceImpl extends RequestProcessor4CP im
                 throw new IllegalArgumentException("Snapshot checksum failed");
             }
             loadSnapshot(snapshotBytes);
-            Loggers.RAFT.info("snapshot success to load from : {}", readerPath);
+            Loggers.RAFT.info("snapshot success to load from : {", readerPath);
             return true;
         }
         
