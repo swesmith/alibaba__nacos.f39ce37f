@@ -54,7 +54,7 @@ public class AgentCardForm extends AgentForm {
         if (!A2A_ENDPOINT_TYPE_URL.equals(getRegistrationType()) && !A2A_ENDPOINT_TYPE_SERVICE.equals(
                 getRegistrationType())) {
             throw new NacosApiException(NacosException.INVALID_PARAM, ErrorCode.PARAMETER_VALIDATE_ERROR,
-                    String.format("Required parameter 'registrationType' value should be `%s` or `%s` but was `%s`",
+                    String.format("Required parameter 'registrationType' value should be `%s` or `%s` but was `%s",
                             A2A_ENDPOINT_TYPE_URL, A2A_ENDPOINT_TYPE_SERVICE, getRegistrationType()));
         }
     }
