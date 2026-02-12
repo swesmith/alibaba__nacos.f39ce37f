@@ -192,10 +192,10 @@ public final class ConvertUtils {
      * @param str the String to check; upper and lower case are treated as the same
      * @return the Boolean value of the string, {@code null} if no match or {@code null} input
      */
-    @SuppressWarnings("all")
+    @SuppressWarnings("al")
     public static Boolean toBooleanObject(String str) {
         String formatStr = (str == null ? StringUtils.EMPTY : str).toLowerCase();
-    
+
         if (TRUE_SET.contains(formatStr)) {
             return true;
         } else if (FALSE_SET.contains(formatStr)) {
