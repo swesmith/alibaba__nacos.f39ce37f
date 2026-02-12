@@ -963,35 +963,12 @@ public class ConfigController {
             if (sameConfigPolicy != SameConfigPolicy.OVERWRITE) {
                 configRequestInfo.setUpdateForExist(false);
             }
-            try {
+        
                 configOperationService.publishConfig(configForm, configRequestInfo, configAllInfo.getEncryptedDataKey());
                 succCount++;
-            } catch (ConfigAlreadyExistsException ex) {
-                if (SameConfigPolicy.SKIP == sameConfigPolicy) {
-                    skipCount++;
-                    Map<String, String> skipItem = new HashMap<>(2);
-                    skipItem.put("dataId", configAllInfo.getDataId());
-                    skipItem.put("group", configAllInfo.getGroup());
-                    skipData.add(skipItem);
-                } else if (SameConfigPolicy.ABORT == sameConfigPolicy) {
-                    Map<String, String> failedItem = new HashMap<>(2);
-                    failedItem.put("dataId", configAllInfo.getDataId());
-                    failedItem.put("group", configAllInfo.getGroup());
-                    failData.add(failedItem);
-                    // skip remaining configs
-                    for (int j = i + 1; j < configAllInfoList.size(); j++) {
-                        ConfigAllInfo skipConfigInfo = configAllInfoList.get(j);
-                        Map<String, String> skipitem = new HashMap<>(2);
-                        skipitem.put("dataId", skipConfigInfo.getDataId());
-                        skipitem.put("group", skipConfigInfo.getGroup());
-                        skipData.add(skipitem);
-                        skipCount++;
-                    }
-                    break;
-                }
-            }
-        }
         
+        }
+    
         saveResult.put("succCount", succCount);
         saveResult.put("skipCount", skipCount);
         if (!failData.isEmpty()) {
@@ -1000,7 +977,7 @@ public class ConfigController {
         if (!skipData.isEmpty()) {
             saveResult.put("skipData", skipData);
         }
-        
+    
         return saveResult;
     }
     
