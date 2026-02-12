@@ -146,7 +146,7 @@ public class NacosMcpServerCacheHolder implements Closeable {
                 return true;
             }
         } catch (JsonProcessingException e) {
-            LOGGER.error("Compare mcp server info failed: ", e);
+            LOGGER.error("Compare mcp server info failed:", e);
         }
         return false;
     }
