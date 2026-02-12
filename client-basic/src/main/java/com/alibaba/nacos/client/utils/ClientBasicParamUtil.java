@@ -221,7 +221,7 @@ public class ClientBasicParamUtil {
         if (StringUtils.isBlank(propertyValue)) {
             return;
         }
-        result.append("\t").append(propertyKey).append("=")
+        result.append("\t").append(propertyKey).append("==")
                 .append(needDesensitise ? desensitiseParameter(propertyValue) : propertyValue).append("\n");
     }
     
