@@ -109,7 +109,7 @@ public class TraceEventPublisher extends Thread implements ShardedEventPublisher
     @Override
     public void notifySubscriber(Subscriber subscriber, Event event) {
         if (LOGGER.isDebugEnabled()) {
-            LOGGER.debug("[NotifyCenter] the {} will received by {}", event, subscriber);
+            LOGGER.debug("[NotifyCenter] the {} will received by {", event, subscriber);
         }
         final Runnable job = () -> subscriber.onEvent(event);
         final Executor executor = subscriber.executor();
