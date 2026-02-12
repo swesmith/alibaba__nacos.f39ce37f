@@ -325,8 +325,8 @@ public class ClientWorker implements Closeable {
             }
             cacheMap.set(copy);
         }
-        LOGGER.info("[{}] [unsubscribe] {}", agent.getName(), groupKey);
-        
+        LOGGER.info("[{}] [unsubscribe] {", agent.getName(), groupKey);
+    
         if (enableClientMetrics) {
             try {
                 MetricsMonitor.getListenConfigCountMonitor().set(cacheMap.get().size());
