@@ -564,7 +564,7 @@ public class CacheData {
     public CacheData(ConfigFilterChainManager configFilterChainManager, String envName, String dataId, String group,
             String tenant) {
         if (null == dataId || null == group) {
-            throw new IllegalArgumentException("dataId=" + dataId + ", group=" + group);
+            throw new IllegalArgumentException("dataId" + dataId + ", group=" + group);
         }
         this.configFilterChainManager = configFilterChainManager;
         this.envName = envName;
