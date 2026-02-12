@@ -278,7 +278,7 @@ public class ConnectionManager {
      */
     public boolean loadSingle(String connectionId, String redirectAddress) {
         Connection connection = getConnection(connectionId);
-        
+    
         if (connection != null) {
             if (connection.getMetaInfo().isSdkSource()) {
                 ConnectResetRequest connectResetRequest = new ConnectResetRequest();
@@ -288,18 +288,13 @@ public class ConnectionManager {
                     connectResetRequest.setServerPort(split[1]);
                     connectResetRequest.setConnectionId(connectionId);
                 }
-                try {
+            
                     connection.request(connectResetRequest, 3000L);
-                } catch (ConnectionAlreadyClosedException e) {
-                    unregister(connectionId);
-                } catch (Exception e) {
-                    LOGGER.error("error occurs when expel connection, connectionId: {} ", connectionId, e);
-                    return false;
-                }
+            
             }
         }
         return true;
-        
+    
     }
     
     /**
