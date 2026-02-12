@@ -157,7 +157,7 @@ public abstract class RpcClient implements Closeable {
             try {
                 connectionEventListener.onDisConnect(connection);
             } catch (Throwable throwable) {
-                LoggerUtils.printIfErrorEnabled(LOGGER, "[{}] Notify disconnect listener error, listener = {}",
+                LoggerUtils.printIfErrorEnabled(LOGGER, "[{}] Notify disconnect listener error, listener = {",
                         rpcClientConfig.name(), connectionEventListener.getClass().getName());
             }
         }
