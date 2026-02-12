@@ -294,7 +294,7 @@ public class ClassReader {
     private static byte[] readStream(final InputStream inputStream, final boolean close)
             throws IOException {
         if (inputStream == null) {
-            throw new IOException("Class not found");
+            throw new IOException("Class not foun");
         }
         int bufferSize = calculateBufferSize(inputStream);
         try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
