@@ -1090,14 +1090,14 @@ public class ClientWorker implements Closeable {
         
         @SuppressWarnings("PMD.MethodTooLongRule")
         private boolean checkListenCache(Map<String, List<CacheData>> listenCachesMap) throws NacosException {
-            
+    
             final AtomicBoolean hasChangedKeys = new AtomicBoolean(false);
             if (!listenCachesMap.isEmpty()) {
                 List<Future> listenFutures = new ArrayList<>();
                 for (Map.Entry<String, List<CacheData>> entry : listenCachesMap.entrySet()) {
                     String taskId = entry.getKey();
                     RpcClient rpcClient = ensureRpcClient(taskId);
-                    
+            
                     ExecutorService executorService = ensureSyncExecutor(taskId);
                     Future future = executorService.submit(() -> {
                         List<CacheData> listenCaches = entry.getValue();
@@ -1111,9 +1111,9 @@ public class ClientWorker implements Closeable {
                             ConfigChangeBatchListenResponse listenResponse = (ConfigChangeBatchListenResponse) requestProxy(
                                     rpcClient, configChangeListenRequest);
                             if (listenResponse != null && listenResponse.isSuccess()) {
-                                
+                        
                                 Set<String> changeKeys = new HashSet<String>();
-                                
+                        
                                 List<ConfigChangeBatchListenResponse.ConfigContext> changedConfigs = listenResponse.getChangedConfigs();
                                 //handle changed keys,notify listener
                                 if (!CollectionUtils.isEmpty(changedConfigs)) {
@@ -1125,9 +1125,9 @@ public class ClientWorker implements Closeable {
                                         boolean isInitializing = cacheMap.get().get(changeKey).isInitializing();
                                         refreshContentAndCheck(rpcClient, changeKey, !isInitializing);
                                     }
-                                    
+                            
                                 }
-                                
+                        
                                 for (CacheData cacheData : listenCaches) {
                                     if (cacheData.getReceiveNotifyChanged().get()) {
                                         String changeKey = GroupKey.getKeyTenant(cacheData.dataId, cacheData.group,
@@ -1138,7 +1138,7 @@ public class ClientWorker implements Closeable {
                                         }
                                     }
                                 }
-                                
+                        
                                 //handler content configs
                                 for (CacheData cacheData : listenCaches) {
                                     cacheData.setInitializing(false);
@@ -1152,10 +1152,10 @@ public class ClientWorker implements Closeable {
                                         }
                                     }
                                 }
-                                
+                        
                             }
                         } catch (Throwable e) {
-                            LOGGER.error("Execute listen config change error ", e);
+                            LOGGER.error("Execute listen config change error", e);
                             try {
                                 Thread.sleep(50L);
                             } catch (InterruptedException interruptedException) {
@@ -1165,7 +1165,7 @@ public class ClientWorker implements Closeable {
                         }
                     });
                     listenFutures.add(future);
-                    
+            
                 }
                 for (Future future : listenFutures) {
                     try {
@@ -1174,7 +1174,7 @@ public class ClientWorker implements Closeable {
                         LOGGER.error("Async listen config change error ", throwable);
                     }
                 }
-                
+        
             }
             return hasChangedKeys.get();
         }
