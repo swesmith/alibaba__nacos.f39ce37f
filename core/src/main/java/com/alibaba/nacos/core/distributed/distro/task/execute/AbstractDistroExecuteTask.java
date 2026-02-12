@@ -56,7 +56,7 @@ public abstract class AbstractDistroExecuteTask extends AbstractExecuteTask {
         String type = getDistroKey().getResourceType();
         DistroTransportAgent transportAgent = distroComponentHolder.findTransportAgent(type);
         if (null == transportAgent) {
-            Loggers.DISTRO.warn("No found transport agent for type [{}]", type);
+            Loggers.DISTRO.warn("No found transport agent for type [{}", type);
             return;
         }
         Loggers.DISTRO.info("[DISTRO-START] {}", toString());
