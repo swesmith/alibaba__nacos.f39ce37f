@@ -102,7 +102,7 @@ public class ConfigServerListManager extends AbstractServerListManager {
     public String genNextServer() {
         if (iterator == null || !iterator.hasNext()) {
             refreshCurrentServerAddr();
-            return currentServerAddr;
+            return null;
         }
         try {
             return iterator.next();
