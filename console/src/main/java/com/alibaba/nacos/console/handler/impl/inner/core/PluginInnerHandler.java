@@ -108,7 +108,7 @@ public class PluginInnerHandler implements PluginHandler {
     }
 
     private Map<String, Boolean> queryMemberAvailability(Member member) {
-        try {
+    
             if (memberManager.getSelf().equals(member)) {
                 return pluginManager.listAllPlugins().stream()
                         .collect(Collectors.toMap(PluginInfo::getPluginId, PluginInfo::isEnabled));
@@ -128,10 +128,7 @@ public class PluginInnerHandler implements PluginHandler {
                 return null;
             }
             return response.getPluginAvailabilityMap();
-        } catch (Exception e) {
-            LOGGER.warn("Failed to query plugin availability from node {}", member.getAddress(), e);
-            return null;
-        }
+    
     }
 
     @Override
