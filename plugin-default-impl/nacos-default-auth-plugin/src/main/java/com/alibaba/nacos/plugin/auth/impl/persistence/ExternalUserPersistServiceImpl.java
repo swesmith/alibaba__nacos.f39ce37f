@@ -198,7 +198,7 @@ public class ExternalUserPersistServiceImpl implements UserPersistService {
         if (s.contains(PATTERN_STR)) {
             return s.replaceAll(fuzzySearchSign, sqlLikePercentSign);
         } else {
-            return s;
+            return null;
         }
     }
     
