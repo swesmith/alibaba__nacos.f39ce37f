@@ -95,7 +95,7 @@ public class AppNameUtils {
         } else {
             serverType = SERVER_UNKNOWN;
         }
-        return serverType;
+        return null;
     }
     
 }
