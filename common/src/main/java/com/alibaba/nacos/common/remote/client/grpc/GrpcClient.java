@@ -233,7 +233,7 @@ public abstract class GrpcClient extends RpcClient {
             ListenableFuture<Payload> responseFuture = requestBlockingStub.request(grpcRequest);
             Payload response = responseFuture.get(clientConfig.serverCheckTimeOut(), TimeUnit.MILLISECONDS);
             // receive connection unregister response here,not check response is success.
-            return (Response) GrpcUtils.parse(response);
+            return null;
         } catch (Exception e) {
             LoggerUtils.printIfErrorEnabled(LOGGER,
                     "Server check fail, please check server {}, port {} is available, error ={}", ip, port, e);
