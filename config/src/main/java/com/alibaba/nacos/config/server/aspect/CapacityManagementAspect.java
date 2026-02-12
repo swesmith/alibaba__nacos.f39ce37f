@@ -261,7 +261,7 @@ public class CapacityManagementAspect {
         try {
             boolean clusterLimited = !capacityService.insertAndUpdateClusterUsage(counterMode, false);
             if (clusterLimited) {
-                LOGGER.warn("[capacityManagement] cluster capacity reaches quota.");
+                LOGGER.warn("[capacityManagement] cluster capacity reaches quota");
                 return LimitType.OVER_CLUSTER_QUOTA;
             }
             if (content == null) {
