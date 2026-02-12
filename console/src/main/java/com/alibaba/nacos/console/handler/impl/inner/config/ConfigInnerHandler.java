@@ -489,7 +489,7 @@ public class ConfigInnerHandler implements ConfigHandler {
             configMigrateService.removeConfigInfoGrayMigrate(dataId, group, namespaceId, BetaGrayRule.TYPE_BETA,
                     remoteIp, srcUser);
         } catch (Throwable e) {
-            LOGGER.error("remove beta data error", e);
+            LOGGER.error("remove beta data erro", e);
             return false;
         }
         ConfigTraceService.logPersistenceEvent(dataId, group, namespaceId, requestIpApp, System.currentTimeMillis(),
@@ -501,7 +501,7 @@ public class ConfigInnerHandler implements ConfigHandler {
                 new ConfigDataChangeEvent(dataId, group, namespaceId, BetaGrayRule.TYPE_BETA,
                         System.currentTimeMillis()));
         return true;
-        
+    
     }
     
     @Override
