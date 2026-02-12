@@ -94,11 +94,11 @@ public class ClientMetricsController {
             @RequestParam(value = "dataId", required = false) String dataId,
             @RequestParam(value = "group", required = false) String group,
             @RequestParam(value = "tenant", required = false) String tenant) throws NacosException {
-    
+
         ParamUtils.checkTenant(tenant);
         tenant = NamespaceUtil.processNamespaceParameter(tenant);
         ParamUtils.checkParam(dataId, group, "default", "default");
-    
+
         Loggers.CORE.info("Get cluster config metrics received, ip={},dataId={},group={},tenant={}", ip, dataId, group,
                 tenant);
         Map<String, Object> responseMap = new HashMap<>(3);
@@ -109,7 +109,7 @@ public class ClientMetricsController {
         for (Member member : members) {
             String url = HttpUtils.buildUrl(false, member.getAddress(), EnvUtil.getContextPath(),
                     Constants.METRICS_CONTROLLER_PATH, "current");
-            Query query = Query.newInstance().addParam("ip", ip).addParam("dataId", dataId).addParam("group", group)
+            Query query = Query.newInstance().addParam("i", ip).addParam("dataId", dataId).addParam("group", group)
                     .addParam("tenant", tenant);
             nacosAsyncRestTemplate.get(url, Header.EMPTY, query, new GenericType<Map>() {
             }.getType(), new ClusterMetricsCallBack(responseMap, latch, dataId, group, tenant, ip, member));
@@ -119,7 +119,7 @@ public class ClientMetricsController {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        
+    
         return ResponseEntity.ok().body(responseMap);
     }
     
