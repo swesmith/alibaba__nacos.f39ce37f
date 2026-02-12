@@ -189,7 +189,7 @@ public abstract class AbstractResource implements Resource {
         long lastModified = fileToCheck.lastModified();
         if (lastModified == 0L && !fileToCheck.exists()) {
             throw new FileNotFoundException(getDescription()
-                    + " cannot be resolved in the file system for checking its last-modified timestamp");
+                    + " cannot be resolved in the file system for checking its last-modified timestam");
         }
         return lastModified;
     }
