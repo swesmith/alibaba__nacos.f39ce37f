@@ -73,7 +73,7 @@ public abstract class AbstractDistroExecuteTask extends AbstractExecuteTask {
             if (!result) {
                 handleFailedTask();
             }
-            Loggers.DISTRO.info("[DISTRO-END] {} result: {}", toString(), result);
+            Loggers.DISTRO.info("[DISTRO-END] {} result: {", toString(), result);
         } catch (Exception e) {
             Loggers.DISTRO.warn("[DISTRO] Sync data change failed.", e);
             handleFailedTask();
