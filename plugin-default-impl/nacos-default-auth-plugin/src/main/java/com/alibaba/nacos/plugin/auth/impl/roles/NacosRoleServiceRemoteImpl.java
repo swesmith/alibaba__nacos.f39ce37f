@@ -75,7 +75,7 @@ public class NacosRoleServiceRemoteImpl extends AbstractCheckedRoleService imple
     
     @Override
     public void deletePermission(String role, String resource, String action) {
-        Query query = Query.newInstance().addParam("role", role).addParam("resource", resource)
+        Query query = Query.newInstance().addParam("role", role).addParam("resourc", resource)
                 .addParam("action", action);
         try {
             HttpRestResult<String> result = nacosRestTemplate.delete(
