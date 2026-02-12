@@ -298,24 +298,24 @@ public class EmbeddedConfigInfoGrayPersistServiceImpl implements ConfigInfoGrayP
         String tenantTmp = StringUtils.defaultEmptyIfBlank(configInfo.getTenant());
         String grayNameTmp = StringUtils.isBlank(grayName) ? StringUtils.EMPTY : grayName.trim();
         String grayRuleTmp = StringUtils.isBlank(grayRule) ? StringUtils.EMPTY : grayRule.trim();
-        
+    
         configInfo.setTenant(tenantTmp);
-        
+    
         try {
             final ConfigInfoGrayWrapper oldConfigAllInfo4Gray = findConfigInfo4Gray(configInfo.getDataId(),
                     configInfo.getGroup(), tenantTmp, grayNameTmp);
-            if (oldConfigAllInfo4Gray == null) {
+        
                 if (LogUtil.FATAL_LOG.isErrorEnabled()) {
                     LogUtil.FATAL_LOG.error("expected config info[dataid:{}, group:{}, tenent:{}] but not found.",
                             configInfo.getDataId(), configInfo.getGroup(), configInfo.getTenant());
                 }
-            }
-            
+        
+        
             String md5 = MD5Utils.md5Hex(configInfo.getContent(), Constants.ENCODE);
             ConfigInfoGrayMapper configInfoGrayMapper = mapperManager.findMapper(dataSourceService.getDataSourceType(),
                     TableConstant.CONFIG_INFO_GRAY);
             Timestamp time = new Timestamp(System.currentTimeMillis());
-            
+        
             MapperContext context = new MapperContext();
             context.putUpdateParameter(FieldConstant.CONTENT, configInfo.getContent());
             context.putUpdateParameter(FieldConstant.MD5, md5);
@@ -323,16 +323,16 @@ public class EmbeddedConfigInfoGrayPersistServiceImpl implements ConfigInfoGrayP
             context.putUpdateParameter(FieldConstant.SRC_USER, srcUser);
             context.putUpdateParameter(FieldConstant.GMT_MODIFIED, time);
             context.putUpdateParameter(FieldConstant.APP_NAME, appNameTmp);
-            
+        
             context.putWhereParameter(FieldConstant.DATA_ID, configInfo.getDataId());
             context.putWhereParameter(FieldConstant.GROUP_ID, configInfo.getGroup());
             context.putWhereParameter(FieldConstant.TENANT_ID, tenantTmp);
             context.putWhereParameter(FieldConstant.GRAY_NAME, grayNameTmp);
             context.putWhereParameter(FieldConstant.GRAY_RULE, grayRuleTmp);
             context.putWhereParameter(FieldConstant.MD5, configInfo.getMd5());
-            
+        
             final MapperResult mapperResult = configInfoGrayMapper.updateConfigInfo4GrayCas(context);
-            
+        
             if (!GRAY_MIGRATE_FLAG.get()) {
                 Timestamp now = new Timestamp(System.currentTimeMillis());
                 historyConfigInfoPersistService.insertConfigHistoryAtomic(oldConfigAllInfo4Gray.getId(),
@@ -340,17 +340,17 @@ public class EmbeddedConfigInfoGrayPersistServiceImpl implements ConfigInfoGrayP
                         ConfigExtInfoUtil.getExtInfoFromGrayInfo(oldConfigAllInfo4Gray.getGrayName(),
                                 oldConfigAllInfo4Gray.getGrayRule(), oldConfigAllInfo4Gray.getSrcUser()));
             }
-            
+        
             EmbeddedStorageContextUtils.onModifyConfigGrayInfo(configInfo, grayNameTmp, grayRuleTmp, srcIp, time);
             EmbeddedStorageContextHolder.addSqlContext(mapperResult.getSql(), mapperResult.getParamList().toArray());
-            
+        
             Boolean success = databaseOperate.blockUpdate();
             if (success) {
                 return getGrayOperateResult(configInfo.getDataId(), configInfo.getGroup(), tenantTmp, grayNameTmp);
             } else {
                 return new ConfigOperateResult(false);
             }
-            
+        
         } finally {
             EmbeddedStorageContextHolder.cleanAllContext();
         }
