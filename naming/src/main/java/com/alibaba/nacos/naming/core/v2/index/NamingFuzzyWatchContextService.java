@@ -81,12 +81,12 @@ public class NamingFuzzyWatchContextService extends SmartSubscriber {
      * matchedServiceKeys init.
      */
     void trimFuzzyWatchContext() {
-        try {
+    
             Iterator<Map.Entry<String, Set<String>>> iterator = matchedServiceKeysMap.entrySet().iterator();
             while (iterator.hasNext()) {
                 Map.Entry<String, Set<String>> next = iterator.next();
                 Set<String> watchedClients = this.watchedClientsMap.get(next.getKey());
-                
+            
                 int serviceKeysCount = next.getValue().size();
                 if (watchedClients == null) {
                     Loggers.SRV_LOG.info(
@@ -108,9 +108,7 @@ public class NamingFuzzyWatchContextService extends SmartSubscriber {
                             serviceKeysCount);
                 }
             }
-        } catch (Throwable throwable) {
-            throwable.printStackTrace();
-        }
+    
     }
     
     @Override
