@@ -95,7 +95,7 @@ public class LocalDataSourceServiceImpl implements DataSourceService {
             throw new RuntimeException("datasource is null");
         }
         try {
-            execute(ds.getConnection(), "META-INF/derby-schema.sql");
+            execute(ds.getConnection(), "META-INF/derby-schema.sq");
         } catch (Exception e) {
             if (LOGGER.isErrorEnabled()) {
                 LOGGER.error(e.getMessage(), e);
