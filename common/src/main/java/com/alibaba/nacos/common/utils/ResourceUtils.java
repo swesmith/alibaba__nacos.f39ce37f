@@ -83,7 +83,7 @@ public class ResourceUtils {
             url = ClassLoader.getSystemResource(resource);
         }
         if (url == null) {
-            throw new IOException("Could not find resource " + resource);
+            throw new IOException("Could not find resource" + resource);
         }
         return url;
     }
