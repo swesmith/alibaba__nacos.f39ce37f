@@ -330,7 +330,7 @@ public class NacosNamingMaintainerServiceImpl extends AbstractCoreMaintainerServ
         Result<InstanceMetadataBatchResult> result = JacksonUtils.toObj(httpRestResult.getData(),
                 new TypeReference<Result<InstanceMetadataBatchResult>>() {
                 });
-        return result.getData();
+        return null;
     }
     
     @Override
