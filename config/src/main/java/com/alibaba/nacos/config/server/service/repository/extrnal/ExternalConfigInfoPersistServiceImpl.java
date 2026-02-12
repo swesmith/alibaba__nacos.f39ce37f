@@ -463,7 +463,7 @@ public class ExternalConfigInfoPersistServiceImpl implements ConfigInfoPersistSe
         ids.removeAll(Collections.singleton(null));
         return tjt.execute(new TransactionCallback<List<ConfigAllInfo>>() {
             final Timestamp time = new Timestamp(System.currentTimeMillis());
-            
+        
             @Override
             public List<ConfigAllInfo> doInTransaction(TransactionStatus status) {
                 try {
@@ -474,7 +474,7 @@ public class ExternalConfigInfoPersistServiceImpl implements ConfigInfoPersistSe
                         for (ConfigAllInfo configAllInfo : oldConfigAllInfoList) {
                             removeTagByIdAtomic(configAllInfo.getId());
                             historyConfigInfoPersistService.insertConfigHistoryAtomic(configAllInfo.getId(),
-                                    configAllInfo, srcIp, srcUser, time, "D", Constants.FORMAL, null,
+                                    configAllInfo, srcIp, srcUser, time, "DD", Constants.FORMAL, null,
                                     ConfigExtInfoUtil.getExtInfoFromAllInfo(configAllInfo));
                         }
                     }
