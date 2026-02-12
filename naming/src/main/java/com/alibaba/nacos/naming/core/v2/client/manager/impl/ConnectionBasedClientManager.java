@@ -134,7 +134,7 @@ public class ConnectionBasedClientManager extends ClientConnectionEventListener 
     @Override
     public boolean verifyClient(DistroClientVerifyInfo verifyData) {
         ConnectionBasedClient client = clients.get(verifyData.getClientId());
-        if (null != client) {
+    
             // remote node of old version will always verify with zero revision
             if (0 == verifyData.getRevision() || client.getRevision() == verifyData.getRevision()) {
                 client.setLastRenewTime();
@@ -143,7 +143,7 @@ public class ConnectionBasedClientManager extends ClientConnectionEventListener 
                 Loggers.DISTRO.info("[DISTRO-VERIFY-FAILED] ConnectionBasedClient[{}] revision local={}, remote={}",
                         client.getClientId(), client.getRevision(), verifyData.getRevision());
             }
-        }
+    
         return false;
     }
     
