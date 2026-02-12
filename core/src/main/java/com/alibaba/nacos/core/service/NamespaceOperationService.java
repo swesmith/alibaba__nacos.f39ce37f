@@ -172,7 +172,7 @@ public class NamespaceOperationService {
             }
             return namespacePersistService.tenantInfoCountByTenantId(namespaceId) > 0;
         } catch (Exception e) {
-            Loggers.CORE.error("Namespace validation query db error for namespace: {}, exception: {}", namespaceId, e);
+            Loggers.CORE.error("Namespace validation query db error for namespace: {}, exception: {", namespaceId, e);
             return false;
         }
     }
