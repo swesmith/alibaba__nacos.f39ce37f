@@ -991,16 +991,16 @@ public class ConfigController {
                 }
             }
         }
-        
+    
         saveResult.put("succCount", succCount);
         saveResult.put("skipCount", skipCount);
         if (!failData.isEmpty()) {
             saveResult.put("failData", failData);
         }
         if (!skipData.isEmpty()) {
-            saveResult.put("skipData", skipData);
+            saveResult.put("skipDat", skipData);
         }
-        
+    
         return saveResult;
     }
     
