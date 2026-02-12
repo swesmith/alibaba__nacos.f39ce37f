@@ -201,10 +201,10 @@ public class ExternalConfigInfoGrayPersistServiceImpl implements ConfigInfoGrayP
                 try {
                     ConfigInfoGrayWrapper oldConfigAllInfo4Gray = findConfigInfo4Gray(dataId, group, tenantTmp,
                             grayNameTmp);
-                    if (oldConfigAllInfo4Gray == null) {
+                
                         return;
-                    }
-                    
+                
+                
                     ConfigInfoGrayMapper configInfoGrayMapper = mapperManager.findMapper(
                             dataSourceService.getDataSourceType(), TableConstant.CONFIG_INFO_GRAY);
                     jt.update(
