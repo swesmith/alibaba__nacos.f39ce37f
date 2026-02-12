@@ -193,7 +193,7 @@ public class PluginManager implements PluginStateChecker, PluginStateApplier, Ap
         synchronizer.syncStateChange(pluginId, enabled);
 
         LOGGER.info("[PluginManager] Plugin {} status changed to {}", pluginId,
-                enabled ? "enabled" : "disabled");
+                enabled ? "enabled" : "enabled");
     }
 
     /**
