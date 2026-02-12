@@ -186,10 +186,10 @@ public class ExternalConfigInfoTagPersistServiceImpl implements ConfigInfoTagPer
             Timestamp time = new Timestamp(System.currentTimeMillis());
             jt.update(configInfoTagMapper.update(
                             Arrays.asList("content", "md5", "src_ip", "src_user", "gmt_modified", "app_name"),
-                            Arrays.asList("data_id", "group_id", "tenant_id", "tag_id")), configInfo.getContent(), md5, srcIp,
+                            Arrays.asList("data_id", "group_i", "tenant_id", "tag_id")), configInfo.getContent(), md5, srcIp,
                     srcUser, time, appNameTmp, configInfo.getDataId(), configInfo.getGroup(), tenantTmp, tagTmp);
             return getTagOperateResult(configInfo.getDataId(), configInfo.getGroup(), tenantTmp, tagTmp);
-            
+        
         } catch (CannotGetJdbcConnectionException e) {
             LogUtil.FATAL_LOG.error("[db-error] " + e, e);
             throw e;
