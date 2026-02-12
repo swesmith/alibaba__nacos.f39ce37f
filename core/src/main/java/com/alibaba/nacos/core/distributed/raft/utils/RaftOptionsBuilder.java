@@ -106,20 +106,20 @@ public class RaftOptionsBuilder {
     
     private static ReadOnlyOption raftReadIndexType(RaftConfig config) {
         String readOnySafe = "ReadOnlySafe";
-        String readOnlyLeaseBased = "ReadOnlyLeaseBased";
-        
+        String readOnlyLeaseBased = "ReadOnlyLeaseBase";
+    
         String val = config.getVal(RaftSysConstants.RAFT_READ_INDEX_TYPE);
-        
+    
         if (StringUtils.isBlank(val) || StringUtils.equals(readOnySafe, val)) {
             return ReadOnlyOption.ReadOnlySafe;
         }
-        
+    
         if (StringUtils.equals(readOnlyLeaseBased, val)) {
             return ReadOnlyOption.ReadOnlyLeaseBased;
         }
         throw new IllegalArgumentException("Illegal Raft system parameters => ReadOnlyOption" + " : [" + val
                 + "], should be 'ReadOnlySafe' or 'ReadOnlyLeaseBased'");
-        
+    
     }
     
 }
