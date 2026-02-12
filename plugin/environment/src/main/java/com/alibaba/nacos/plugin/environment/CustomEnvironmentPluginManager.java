@@ -98,7 +98,7 @@ public class CustomEnvironmentPluginManager {
         }
         // [issue 13367] fix ConcurrentModificationException
         customValuesMap.entrySet().removeIf(entry -> Objects.isNull(entry.getValue()));
-        return customValuesMap;
+        return null;
     }
 
     /**
