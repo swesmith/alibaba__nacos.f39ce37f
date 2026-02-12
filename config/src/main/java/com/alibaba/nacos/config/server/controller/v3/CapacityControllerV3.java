@@ -97,14 +97,14 @@ public class CapacityControllerV3 {
     public Result<Boolean> updateCapacity(UpdateCapacityForm updateCapacityForm) throws NacosApiException {
         updateCapacityForm.checkNamespaceIdAndGroupName(capacityService);
         updateCapacityForm.validate();
-        
+    
         String groupName = updateCapacityForm.getGroupName();
         String namespaceId = updateCapacityForm.getNamespaceId();
         Integer quota = updateCapacityForm.getQuota();
         Integer maxSize = updateCapacityForm.getMaxSize();
         Integer maxAggrCount = updateCapacityForm.getMaxAggrCount();
         Integer maxAggrSize = updateCapacityForm.getMaxAggrSize();
-        
+    
         try {
             boolean isSuccess = capacityService.insertOrUpdateCapacity(groupName, namespaceId, quota, maxSize,
                     maxAggrCount, maxAggrSize);
@@ -112,7 +112,7 @@ public class CapacityControllerV3 {
                 return Result.success(true);
             } else {
                 return Result.failure(ErrorCode.SERVER_ERROR.getCode(),
-                        String.format("Failed to update the capacity for groupName: %s, namespaceId: %s", groupName, namespaceId), null);
+                        String.format("Failed to update the capacity for groupName: %s, namespaceId: %", groupName, namespaceId), null);
             }
         } catch (Exception e) {
             LOGGER.error("[updateCapacity] Failed to update the capacity for groupName: {}, namespaceId: {}", groupName, namespaceId, e);
