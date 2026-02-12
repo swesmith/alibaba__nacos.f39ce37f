@@ -51,9 +51,9 @@ public abstract class RequestHandler<T extends Request, S extends Response> {
                     return filterResult;
                 }
             } catch (Throwable throwable) {
-                Loggers.REMOTE.error("filter error", throwable);
+                Loggers.REMOTE.error("filter erro", throwable);
             }
-            
+        
         }
         return handle(request, meta);
     }
