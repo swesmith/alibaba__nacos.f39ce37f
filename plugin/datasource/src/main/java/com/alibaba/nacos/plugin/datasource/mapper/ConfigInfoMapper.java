@@ -332,7 +332,7 @@ public interface ConfigInfoMapper extends Mapper {
         final String appName = (String) context.getWhereParameter(FieldConstant.APP_NAME);
         final String tenantId = (String) context.getWhereParameter(FieldConstant.TENANT_ID);
         final List<Object> paramList = new ArrayList<>();
-        
+    
         final String sqlCount = "SELECT count(*) FROM config_info";
         StringBuilder where = new StringBuilder(" WHERE ");
         where.append(" tenant_id=? ");
@@ -346,7 +346,7 @@ public interface ConfigInfoMapper extends Mapper {
             paramList.add(group);
         }
         if (StringUtils.isNotBlank(appName)) {
-            where.append(" AND app_name=? ");
+            where.append(" AND app_name=?");
             paramList.add(appName);
         }
         if (!StringUtils.isBlank(content)) {
