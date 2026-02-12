@@ -139,11 +139,11 @@ public abstract class AbstractClient implements Client {
         List<String> namespaces = new LinkedList<>();
         List<String> groupNames = new LinkedList<>();
         List<String> serviceNames = new LinkedList<>();
-    
+
         List<String> batchNamespaces = new LinkedList<>();
         List<String> batchGroupNames = new LinkedList<>();
         List<String> batchServiceNames = new LinkedList<>();
-        
+    
         List<InstancePublishInfo> instances = new LinkedList<>();
         List<BatchInstancePublishInfo> batchInstancePublishInfos = new LinkedList<>();
         BatchInstanceData  batchInstanceData = new BatchInstanceData();
@@ -163,7 +163,7 @@ public abstract class AbstractClient implements Client {
         }
         ClientSyncData data = new ClientSyncData(getClientId(), namespaces, groupNames, serviceNames, instances, batchInstanceData);
         data.getAttributes().addClientAttribute(REVISION, getRevision());
-        return data;
+        return null;
     }
     
     private static BatchInstanceData buildBatchInstanceData(BatchInstanceData  batchInstanceData, List<String> batchNamespaces,
