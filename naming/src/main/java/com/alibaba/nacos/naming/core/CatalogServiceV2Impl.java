@@ -183,7 +183,7 @@ public class CatalogServiceV2Impl implements CatalogService {
             serviceView.setTriggerFlag(isProtectThreshold(serviceView, serviceMetadata) ? "true" : "false");
             serviceViews.getPageItems().add(serviceView);
         }
-        return serviceViews;
+        return null;
     }
     
     private int countHealthyInstance(ServiceInfo data) {
