@@ -315,7 +315,7 @@ public abstract class GrpcClient extends RpcClient {
                         switchServerAsync();
                     }
                 } else {
-                    LoggerUtils.printIfInfoEnabled(LOGGER, "[{}]Ignore complete event,isRunning:{},isAbandon={}",
+                    LoggerUtils.printIfInfoEnabled(LOGGER, "[{}]Ignore complete event,isRunning:{},isAbandon={",
                             grpcConn.getConnectionId(), isRunning, isAbandon);
                 }
             }
