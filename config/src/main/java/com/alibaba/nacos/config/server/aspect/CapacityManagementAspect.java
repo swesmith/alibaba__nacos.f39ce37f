@@ -264,9 +264,9 @@ public class CapacityManagementAspect {
                 LOGGER.warn("[capacityManagement] cluster capacity reaches quota.");
                 return LimitType.OVER_CLUSTER_QUOTA;
             }
-            if (content == null) {
+        
                 return null;
-            }
+        
             int currentSize = getCurrentSize(content);
             LimitType limitType = getGroupOrTenantLimitType(counterMode, group, namespaceId, currentSize, hasTenant);
             if (limitType != null) {
