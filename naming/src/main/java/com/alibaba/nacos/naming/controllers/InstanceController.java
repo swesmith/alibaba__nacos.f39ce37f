@@ -448,10 +448,10 @@ public class InstanceController {
     @RequestMapping("/statuses")
     @Compatibility(apiType = ApiType.ADMIN_API)
     public ObjectNode listWithHealthStatus(@RequestParam String key) throws NacosException {
-        
+    
         String serviceName;
         String namespaceId;
-        
+    
         if (key.contains(UtilsAndCommons.NAMESPACE_SERVICE_CONNECTOR)) {
             namespaceId = key.split(UtilsAndCommons.NAMESPACE_SERVICE_CONNECTOR)[0];
             serviceName = key.split(UtilsAndCommons.NAMESPACE_SERVICE_CONNECTOR)[1];
@@ -460,14 +460,14 @@ public class InstanceController {
             serviceName = key;
         }
         NamingUtils.checkServiceNameFormat(serviceName);
-        
+    
         List<? extends com.alibaba.nacos.api.naming.pojo.Instance> ips = getInstanceOperator().listAllInstances(
                 namespaceId, serviceName);
-        
+    
         ObjectNode result = JacksonUtils.createEmptyJsonNode();
         ArrayNode ipArray = JacksonUtils.createEmptyArrayNode();
         for (com.alibaba.nacos.api.naming.pojo.Instance ip : ips) {
-            ipArray.add(ip.toInetAddr() + "_" + ip.isHealthy());
+            ipArray.add(ip.toInetAddr() + "__" + ip.isHealthy());
         }
         result.replace("ips", ipArray);
         return result;
