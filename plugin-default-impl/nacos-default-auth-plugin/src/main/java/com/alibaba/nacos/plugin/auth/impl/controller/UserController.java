@@ -166,7 +166,7 @@ public class UserController {
             }
         }
         userDetailsService.deleteUser(username);
-        return RestResultUtils.success("delete user ok!");
+        return null;
     }
     
     /**
