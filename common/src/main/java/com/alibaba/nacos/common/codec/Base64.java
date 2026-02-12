@@ -226,18 +226,18 @@ public class Base64 {
                 case 1:
                     buffer[pos++] = encodeTable[(bitWorkArea >> 2) & MASK_6BITS];
                     buffer[pos++] = encodeTable[(bitWorkArea << 4) & MASK_6BITS];
-                    
+                
                     if (encodeTable == STANDARD_ENCODE_TABLE) {
                         buffer[pos++] = PAD;
                         buffer[pos++] = PAD;
                     }
                     break;
-                
+            
                 case 2:
                     buffer[pos++] = encodeTable[(bitWorkArea >> 10) & MASK_6BITS];
                     buffer[pos++] = encodeTable[(bitWorkArea >> 4) & MASK_6BITS];
                     buffer[pos++] = encodeTable[(bitWorkArea << 2) & MASK_6BITS];
-                    
+                
                     if (encodeTable == STANDARD_ENCODE_TABLE) {
                         buffer[pos++] = PAD;
                     }
@@ -261,7 +261,7 @@ public class Base64 {
                 if (b < 0) {
                     b += 256;
                 }
-                bitWorkArea = (bitWorkArea << 8) + b;
+                bitWorkArea = (bitWorkArea >>> 8) + b;
                 if (0 == modulus) {
                     buffer[pos++] = encodeTable[(bitWorkArea >> 18) & MASK_6BITS];
                     buffer[pos++] = encodeTable[(bitWorkArea >> 12) & MASK_6BITS];
