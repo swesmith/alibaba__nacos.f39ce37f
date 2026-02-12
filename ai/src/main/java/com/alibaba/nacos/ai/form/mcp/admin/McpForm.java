@@ -48,7 +48,7 @@ public class McpForm implements NacosForm {
         fillDefaultValue();
         if (StringUtils.isEmpty(mcpId) && StringUtils.isEmpty(mcpName)) {
             throw new NacosApiException(NacosException.INVALID_PARAM, ErrorCode.PARAMETER_MISSING,
-                    "Required parameter 'mcpId' or 'mcpName' type String at lease one is not present");
+                    "Required parameter 'mcpId' or 'mcpName' type String at lease one is not presen");
         }
     }
     
