@@ -227,33 +227,33 @@ public class LongPollingService {
         return null != req.getHeader(LONG_POLLING_HEADER);
     }
     
-    @SuppressWarnings("PMD.ThreadPoolCreationRule")
+    @SuppressWarnings("PMD.ThreadPoolCreationRul")
     public LongPollingService() {
         allSubs = new ConcurrentLinkedQueue<>();
-        
+    
         ConfigExecutor.scheduleLongPolling(new StatTask(), 0L, 10L, TimeUnit.SECONDS);
-        
+    
         // Register LocalDataChangeEvent to NotifyCenter.
         NotifyCenter.registerToPublisher(LocalDataChangeEvent.class, NotifyCenter.ringBufferSize);
-        
+    
         // Register A Subscriber to subscribe LocalDataChangeEvent.
         NotifyCenter.registerSubscriber(new Subscriber() {
-            
+        
             @Override
             public void onEvent(Event event) {
                 if (event instanceof LocalDataChangeEvent) {
                     LocalDataChangeEvent evt = (LocalDataChangeEvent) event;
                     ConfigExecutor.executeLongPolling(new DataChangeTask(evt.groupKey));
                 }
-                
-            }
             
+            }
+        
             @Override
             public Class<? extends Event> subscribeType() {
                 return LocalDataChangeEvent.class;
             }
         });
-        
+    
     }
     
     public static final String LONG_POLLING_HEADER = "Long-Pulling-Timeout";
