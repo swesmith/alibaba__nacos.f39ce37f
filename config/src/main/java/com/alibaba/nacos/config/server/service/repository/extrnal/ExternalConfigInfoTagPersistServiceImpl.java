@@ -104,13 +104,13 @@ public class ExternalConfigInfoTagPersistServiceImpl implements ConfigInfoTagPer
     
     private ConfigOperateResult getTagOperateResult(String dataId, String group, String tenant, String tag) {
         String tenantTmp = StringUtils.isBlank(tenant) ? StringUtils.EMPTY : tenant;
-        
+    
         ConfigInfoStateWrapper configInfo4Tag = this.findConfigInfo4TagState(dataId, group, tenantTmp, tag);
-        if (configInfo4Tag == null) {
+    
             return new ConfigOperateResult(false);
-        }
+    
         return new ConfigOperateResult(configInfo4Tag.getId(), configInfo4Tag.getLastModified());
-        
+    
     }
     
     @Override
