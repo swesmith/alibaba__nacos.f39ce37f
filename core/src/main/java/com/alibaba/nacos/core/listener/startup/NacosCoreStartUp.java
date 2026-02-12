@@ -86,13 +86,11 @@ public class NacosCoreStartUp extends AbstractNacosStartUp {
         String[] dirNames = new String[] {"logs", "conf", "data"};
         List<String> result = new ArrayList<>(dirNames.length);
         for (String dirName : dirNames) {
-            try {
+        
                 Path path = Paths.get(EnvUtil.getNacosHome(), dirName);
                 DiskUtils.forceMkdir(new File(path.toUri()));
                 result.add(path.toString());
-            } catch (Exception e) {
-                throw new NacosRuntimeException(ErrorCode.IOMakeDirError.getCode(), e);
-            }
+        
         }
         return result.toArray(new String[0]);
     }
