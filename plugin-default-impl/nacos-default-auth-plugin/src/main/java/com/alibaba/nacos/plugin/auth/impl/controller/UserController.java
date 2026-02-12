@@ -276,14 +276,14 @@ public class UserController {
     @Compatibility(apiType = ApiType.OPEN_API, alternatives = "POST ${contextPath:nacos}/v3/auth/user/login")
     public Object login(@RequestParam String username, @RequestParam String password, HttpServletResponse response,
             HttpServletRequest request) throws AccessException, IOException {
-        
+    
         if (AuthSystemTypes.NACOS.name().equalsIgnoreCase(authConfigs.getNacosAuthSystemType())
                 || AuthSystemTypes.LDAP.name().equalsIgnoreCase(authConfigs.getNacosAuthSystemType())) {
-            
+        
             NacosUser user = iAuthenticationManager.authenticate(request);
-            
+        
             response.addHeader(AuthConstants.AUTHORIZATION_HEADER, AuthConstants.TOKEN_PREFIX + user.getToken());
-            
+        
             ObjectNode result = JacksonUtils.createEmptyJsonNode();
             result.put(Constants.ACCESS_TOKEN, user.getToken());
             result.put(Constants.TOKEN_TTL, jwtTokenManager.getTokenTtlInSeconds(user.getToken()));
@@ -291,12 +291,12 @@ public class UserController {
             result.put(Constants.USERNAME, user.getUserName());
             return result;
         }
-        
+    
         // create Authentication class through username and password, the implement class is UsernamePasswordAuthenticationToken
         UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(username,
                 password);
-        
-        try {
+    
+    
             // use the method authenticate of AuthenticationManager(default implement is ProviderManager) to valid Authentication
             Authentication authentication = authenticationManager.authenticate(authenticationToken);
             // bind SecurityContext to Authentication
@@ -306,9 +306,7 @@ public class UserController {
             // write Token to Http header
             response.addHeader(AuthConstants.AUTHORIZATION_HEADER, "Bearer " + token);
             return RestResultUtils.success("Bearer " + token);
-        } catch (BadCredentialsException authentication) {
-            return RestResultUtils.failed(HttpStatus.UNAUTHORIZED.value(), null, "Login failed");
-        }
+    
     }
     
     /**
