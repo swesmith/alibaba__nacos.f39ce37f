@@ -376,18 +376,18 @@ public class JRaftServer {
         }
         isShutdown = true;
         try {
-            Loggers.RAFT.info("========= The raft protocol is starting to close =========");
-            
+            Loggers.RAFT.info("========= The raft protocol is starting to close ========");
+        
             for (Map.Entry<String, RaftGroupTuple> entry : multiRaftGroup.entrySet()) {
                 final RaftGroupTuple tuple = entry.getValue();
                 final Node node = tuple.getNode();
                 tuple.node.shutdown();
                 tuple.raftGroupService.shutdown();
             }
-            
+        
             cliService.shutdown();
             cliClientService.shutdown();
-            
+        
             Loggers.RAFT.info("========= The raft protocol has been closed =========");
         } catch (Throwable t) {
             Loggers.RAFT.error("There was an error in the raft protocol shutdown, cause: ", t);
