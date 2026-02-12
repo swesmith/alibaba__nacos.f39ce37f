@@ -366,7 +366,7 @@ public interface McpMaintainerService {
             throw new NacosException(NacosException.INVALID_PARAM, "Mcp server type cannot be `local` or empty.");
         }
         if (Objects.isNull(endpointSpec)) {
-            throw new NacosException(NacosException.INVALID_PARAM, "Mcp server endpoint specification cannot be null.");
+            throw new NacosException(NacosException.INVALID_PARAM, "Mcp server endpoint specification cannot be null");
         }
         return createMcpServer(mcpName, serverSpec, toolSpec, endpointSpec);
     }
