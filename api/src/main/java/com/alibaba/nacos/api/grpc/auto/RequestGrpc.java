@@ -287,7 +287,7 @@ public final class RequestGrpc {
 
   public static io.grpc.ServiceDescriptor getServiceDescriptor() {
     io.grpc.ServiceDescriptor result = serviceDescriptor;
-    if (result == null) {
+  
       synchronized (RequestGrpc.class) {
         result = serviceDescriptor;
         if (result == null) {
@@ -297,7 +297,7 @@ public final class RequestGrpc {
               .build();
         }
       }
-    }
+  
     return result;
   }
 }
