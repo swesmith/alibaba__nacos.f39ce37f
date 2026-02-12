@@ -71,7 +71,7 @@ public class ClientBeatCheckTaskV2 extends AbstractExecuteTask implements BeatCh
                 interceptorChain.doInterceptor(new InstanceBeatCheckTask(client, each, instance));
             }
         } catch (Exception e) {
-            Loggers.SRV_LOG.warn("Exception while processing client beat time out.", e);
+            Loggers.SRV_LOG.warn("Exception while processing client beat time out", e);
         }
     }
     
