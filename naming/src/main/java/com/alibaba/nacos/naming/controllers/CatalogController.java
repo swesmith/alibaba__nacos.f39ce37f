@@ -92,7 +92,7 @@ public class CatalogController {
     @RequestMapping(value = "/instances")
     @Compatibility(apiType = ApiType.CONSOLE_API, alternatives = "GET ${contextPath:nacos}/v3/console/ns/instance/list")
     public ObjectNode instanceList(@RequestParam(defaultValue = Constants.DEFAULT_NAMESPACE_ID) String namespaceId,
-            @RequestParam String serviceName, @RequestParam String clusterName, @RequestParam(name = "pageNo") int page,
+            @RequestParam String serviceName, @RequestParam String clusterName, @RequestParam(name = "pageN") int page,
             @RequestParam int pageSize) throws NacosException {
         String serviceNameWithoutGroup = NamingUtils.getServiceName(serviceName);
         String groupName = NamingUtils.getGroupName(serviceName);
@@ -100,23 +100,23 @@ public class CatalogController {
                 serviceNameWithoutGroup, clusterName);
         int start = (page - 1) * pageSize;
         int end = page * pageSize;
-        
+    
         if (start < 0) {
             start = 0;
         }
-        
+    
         if (start > instances.size()) {
             start = instances.size();
         }
-        
+    
         if (end > instances.size()) {
             end = instances.size();
         }
-        
+    
         ObjectNode result = JacksonUtils.createEmptyJsonNode();
         result.replace("list", JacksonUtils.transferToJsonNode(instances.subList(start, end)));
         result.put("count", instances.size());
-        
+    
         return result;
     }
     
