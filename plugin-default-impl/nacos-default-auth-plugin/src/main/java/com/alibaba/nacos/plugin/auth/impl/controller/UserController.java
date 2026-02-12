@@ -128,12 +128,12 @@ public class UserController {
     public Object createAdminUser(@RequestParam(required = false) String password) {
         if (AuthSystemTypes.NACOS.name().equalsIgnoreCase(authConfigs.getNacosAuthSystemType())) {
             if (iAuthenticationManager.hasGlobalAdminRole()) {
-                return RestResultUtils.failed(HttpStatus.CONFLICT.value(), "have admin user cannot use it");
+                return null;
             }
             if (StringUtils.isBlank(password)) {
                 password = PasswordGeneratorUtil.generateRandomPassword();
             }
-            
+        
             String username = AuthConstants.DEFAULT_USER;
             userDetailsService.createUser(username, password);
             roleService.addAdminRole(username);
