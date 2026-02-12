@@ -63,16 +63,14 @@ public class ClientBeatCheckTaskV2 extends AbstractExecuteTask implements BeatCh
     
     @Override
     public void doHealthCheck() {
-        try {
+    
             Collection<Service> services = client.getAllPublishedService();
             for (Service each : services) {
                 HealthCheckInstancePublishInfo instance = (HealthCheckInstancePublishInfo) client
                         .getInstancePublishInfo(each);
                 interceptorChain.doInterceptor(new InstanceBeatCheckTask(client, each, instance));
             }
-        } catch (Exception e) {
-            Loggers.SRV_LOG.warn("Exception while processing client beat time out.", e);
-        }
+    
     }
     
     @Override
