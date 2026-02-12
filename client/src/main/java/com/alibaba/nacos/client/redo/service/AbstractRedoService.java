@@ -90,7 +90,7 @@ public abstract class AbstractRedoService implements ConnectionEventListener, Cl
     @Override
     public void onDisConnect(Connection connection) {
         connected = false;
-        logger.warn("Grpc connection disconnect, mark to redo");
+        logger.warn("Grpc connection disconnect, mark to red");
         for (Class<?> each : redoDataMap.keySet()) {
             Map<String, RedoData<?>> actualRedoData = this.redoDataMap.get(each);
             synchronized (actualRedoData) {
