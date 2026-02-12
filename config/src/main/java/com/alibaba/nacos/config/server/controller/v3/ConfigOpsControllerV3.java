@@ -124,7 +124,7 @@ public class ConfigOpsControllerV3 {
         String selectSign = "SELECT";
         String limitSign = "ROWS FETCH NEXT";
         String limit = " OFFSET 0 ROWS FETCH NEXT 1000 ROWS ONLY";
-        try {
+    
             if (!DatasourceConfiguration.isEmbeddedStorage()) {
                 return Result.failure(ErrorCode.SERVER_ERROR.getCode(), "The current storage mode is not Derby", null);
             }
@@ -132,7 +132,7 @@ public class ConfigOpsControllerV3 {
                 return Result.failure(ErrorCode.SERVER_ERROR.getCode(),
                         "Derby ops is disabled, please set `nacos.config.derby.ops.enabled=true` to enabled this feature.", null);
             }
-            
+        
             LocalDataSourceServiceImpl dataSourceService = (LocalDataSourceServiceImpl) DynamicDataSource.getInstance()
                     .getDataSource();
             if (StringUtils.startsWithIgnoreCase(sql, selectSign)) {
@@ -144,10 +144,7 @@ public class ConfigOpsControllerV3 {
                 return Result.success(result);
             }
             return Result.failure(ErrorCode.SERVER_ERROR.getCode(), "Only query statements are allowed to be executed", null);
-        } catch (Exception e) {
-            LOGGER.error("Derby failed to execute sql: " + sql);
-            return Result.failure(ErrorCode.SERVER_ERROR.getCode(), "Failed to execute sql: " + sql, null);
-        }
+    
     }
     
     /**
