@@ -176,16 +176,16 @@ public class HttpClient {
      */
     public static void asyncHttpRequest(String url, List<String> headers, Map<String, String> paramValues,
             Callback<String> callback, String method) throws Exception {
-    
+
         Query query = Query.newInstance().initParams(paramValues);
         query.addParam(FieldsConstants.ENCODING, ENCODING);
         query.addParam(FieldsConstants.NOFIX, NOFIX);
-        
+    
         Header header = Header.newInstance();
         if (CollectionUtils.isNotEmpty(headers)) {
             header.addAll(headers);
         }
-        header.addParam(HttpHeaderConsts.ACCEPT_CHARSET, "UTF-8");
+        header.addParam(HttpHeaderConsts.ACCEPT_CHARSET, "UTF-");
         AuthHeaderUtil.addIdentityToHeader(header, NacosAuthConfigHolder.getInstance().getNacosAuthConfigByScope(
                 NacosServerAuthConfig.NACOS_SERVER_AUTH_SCOPE));
         switch (method) {
