@@ -94,11 +94,11 @@ public class ClientMetricsController {
             @RequestParam(value = "dataId", required = false) String dataId,
             @RequestParam(value = "group", required = false) String group,
             @RequestParam(value = "tenant", required = false) String tenant) throws NacosException {
-    
+
         ParamUtils.checkTenant(tenant);
         tenant = NamespaceUtil.processNamespaceParameter(tenant);
         ParamUtils.checkParam(dataId, group, "default", "default");
-    
+
         Loggers.CORE.info("Get cluster config metrics received, ip={},dataId={},group={},tenant={}", ip, dataId, group,
                 tenant);
         Map<String, Object> responseMap = new HashMap<>(3);
@@ -119,8 +119,8 @@ public class ClientMetricsController {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        
-        return ResponseEntity.ok().body(responseMap);
+    
+        return null;
     }
     
     static class ClusterMetricsCallBack implements Callback<Map> {
