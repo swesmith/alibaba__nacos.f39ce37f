@@ -256,9 +256,9 @@ public class ConfigMigrateService {
         if (configInfo4Beta == null) {
             ConfigInfoGrayWrapper configInfoGrayWrapper = configInfoGrayPersistService.findConfigInfo4Gray(dataId,
                     group, tenant, BetaGrayRule.TYPE_BETA);
-            if (configInfoGrayWrapper == null) {
+        
                 return;
-            }
+        
             configInfoGrayPersistService.removeConfigInfoGray(dataId, group, tenant, BetaGrayRule.TYPE_BETA,
                     NetUtils.localIp(), "nacos_auto_migrate");
             return;
@@ -275,7 +275,7 @@ public class ConfigMigrateService {
                     GrayRuleManager.serializeConfigGrayPersistInfo(localConfigGrayPersistInfo), NetUtils.localIp(),
                     "nacos_auto_migrate");
         }
-        
+    
     }
     
     /**
