@@ -126,7 +126,7 @@ public class ConfigDetailService {
         SearchEvent searchEvent = new SearchEvent(search, pageNo, pageSize, dataId, group, tenant,
                 configAdvanceInfo);
         Page<ConfigInfo> result = null;
-        try {
+    
             synchronized (searchEvent) {
                 boolean offer = eventLinkedBlockingQueue.offer(searchEvent);
                 if (!offer) {
@@ -135,10 +135,7 @@ public class ConfigDetailService {
                 searchEvent.wait(waitTimeout);
                 result = searchEvent.getResponse();
             }
-        } catch (InterruptedException e) {
-            LOGGER.error("get config detail timeout: {}.", e.getMessage());
-            throw new NacosRuntimeException(503, "server limit match.");
-        }
+    
         if (result == null) {
             throw new NacosRuntimeException(503, "server limit match.");
         }
