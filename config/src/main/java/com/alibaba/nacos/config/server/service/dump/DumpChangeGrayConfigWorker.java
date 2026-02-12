@@ -70,7 +70,7 @@ public class DumpChangeGrayConfigWorker implements Runnable {
             }
             Timestamp currentTime = new Timestamp(System.currentTimeMillis());
             LogUtil.DEFAULT_LOG.info("DumpGrayChange start ,from time {},current time {}", startTime, currentTime);
-            
+        
             LogUtil.DEFAULT_LOG.info("Start to check delete configs from  time {}", startTime);
             long startDeletedConfigTime = System.currentTimeMillis();
             long deleteCursorId = 0L;
@@ -82,7 +82,7 @@ public class DumpChangeGrayConfigWorker implements Runnable {
                     if (StringUtils.isBlank(grayName)) {
                         continue;
                     }
-                    
+                
                     ConfigInfoStateWrapper configInfoStateWrapper = configInfoGrayPersistService.findConfigInfo4GrayState(configInfo.getDataId(),
                             configInfo.getGroup(), configInfo.getTenant(), grayName);
                     if (configInfoStateWrapper == null) {
@@ -100,13 +100,13 @@ public class DumpChangeGrayConfigWorker implements Runnable {
             }
             LogUtil.DEFAULT_LOG.info("Check delete configs finished,cost:{}",
                     System.currentTimeMillis() - startDeletedConfigTime);
-            
+        
             LogUtil.DEFAULT_LOG.info("Check changeGrayConfig start");
             long startChangeConfigTime = System.currentTimeMillis();
-            
+        
             long changeCursorId = 0L;
             while (true) {
-                LogUtil.DEFAULT_LOG.info("Check changed gray configs from  time {},lastMaxId={}", startTime,
+                LogUtil.DEFAULT_LOG.info("Check changed gray configs from  time {},lastMaxId={", startTime,
                         changeCursorId);
                 List<ConfigInfoGrayWrapper> changeConfigs = configInfoGrayPersistService.findChangeConfig(startTime,
                         changeCursorId, pageSize);
@@ -123,7 +123,7 @@ public class DumpChangeGrayConfigWorker implements Runnable {
                     if (newLastModified || md5Update) {
                         LogUtil.DEFAULT_LOG.info("[dump-change-gray] find change config  {}, {}, md5={}",
                                 new Object[] {groupKey, cf.getLastModified(), cf.getMd5()});
-                        
+                    
                         LogUtil.DUMP_LOG.info("[dump-change-gray] find change config  {}, {}, md5={}",
                                 new Object[] {groupKey, cf.getLastModified(), cf.getMd5()});
                         ConfigCacheService.dumpGray(cf.getDataId(), cf.getGroup(), cf.getTenant(), cf.getGrayName(),
@@ -131,7 +131,7 @@ public class DumpChangeGrayConfigWorker implements Runnable {
                         final String content = cf.getContent();
                         final String md5 = MD5Utils.md5Hex(content, Constants.ENCODE_GBK);
                         final String md5Utf8 = MD5Utils.md5Hex(content, Constants.ENCODE_UTF8);
-                        
+                    
                         LogUtil.DEFAULT_LOG.info("[dump-change-gray-ok] {}, {}, length={}, md5={},md5UTF8={}",
                                 new Object[] {groupKey, cf.getLastModified(), content.length(), md5, md5Utf8});
                     }
@@ -141,7 +141,7 @@ public class DumpChangeGrayConfigWorker implements Runnable {
                 }
                 changeCursorId = changeConfigs.get(changeConfigs.size() - 1).getId();
             }
-            
+        
             long endChangeConfigTime = System.currentTimeMillis();
             LogUtil.DEFAULT_LOG.info(
                     "Check changed gray configs finished,cost:{}, next task running will from start time  {}",
@@ -154,7 +154,7 @@ public class DumpChangeGrayConfigWorker implements Runnable {
                     TimeUnit.MILLISECONDS);
             LogUtil.DEFAULT_LOG.info("Next dump gray change will scheduled after {} milliseconds",
                     PropertyUtil.getDumpChangeWorkerInterval());
-            
+        
         }
     }
 }
