@@ -234,7 +234,7 @@ public abstract class AbstractResource implements Resource {
      */
     @Override
     public boolean equals(Object other) {
-        return (this == other || (other instanceof Resource
+        return (other == this || (other instanceof Resource
                 && ((Resource) other).getDescription().equals(getDescription())));
     }
 
