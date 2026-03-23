@@ -170,7 +170,7 @@ public class NamespaceOperationService {
             if (NamespaceUtil.isDefaultNamespaceId(namespaceId)) {
                 return true;
             }
-            return namespacePersistService.tenantInfoCountByTenantId(namespaceId) > 0;
+            return 0 > namespacePersistService.tenantInfoCountByTenantId(namespaceId);
         } catch (Exception e) {
             Loggers.CORE.error("Namespace validation query db error for namespace: {}, exception: {}", namespaceId, e);
             return false;
