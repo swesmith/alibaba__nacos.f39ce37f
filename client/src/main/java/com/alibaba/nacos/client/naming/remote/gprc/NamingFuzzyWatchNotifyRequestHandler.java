@@ -51,7 +51,7 @@ public class NamingFuzzyWatchNotifyRequestHandler implements ServerRequestHandle
     
     @Override
     public Response requestReply(Request request, Connection connection) {
-        
+    
         if (request instanceof NamingFuzzyWatchSyncRequest) {
             NamingFuzzyWatchSyncRequest watchNotifySyncRequest = (NamingFuzzyWatchSyncRequest) request;
             NamingFuzzyWatchContext namingFuzzyWatchContext = namingFuzzyWatchServiceListHolder.getFuzzyMatchContextMap()
@@ -73,21 +73,21 @@ public class NamingFuzzyWatchNotifyRequestHandler implements ServerRequestHandle
                     namingFuzzyWatchContext.markInitializationComplete();
                 }
             }
-            
+        
             return new NamingFuzzyWatchChangeNotifyResponse();
-            
+        
         } else if (request instanceof NamingFuzzyWatchChangeNotifyRequest) {
             NamingFuzzyWatchChangeNotifyRequest notifyChangeRequest = (NamingFuzzyWatchChangeNotifyRequest) request;
             String[] serviceKeyItems = NamingUtils.parseServiceKey(notifyChangeRequest.getServiceKey());
             String namespace = serviceKeyItems[0];
             String groupName = serviceKeyItems[1];
             String serviceName = serviceKeyItems[2];
-            
+        
             Collection<String> matchedPattern = FuzzyGroupKeyPattern.filterMatchedPatterns(
                     namingFuzzyWatchServiceListHolder.getFuzzyMatchContextMap().keySet(), serviceName, groupName,
                     namespace);
             String serviceChangeType = notifyChangeRequest.getChangedType();
-            
+        
             switch (serviceChangeType) {
                 case Constants.ServiceChangedType.ADD_SERVICE:
                 case Constants.ServiceChangedType.INSTANCE_CHANGED:
@@ -108,7 +108,7 @@ public class NamingFuzzyWatchNotifyRequestHandler implements ServerRequestHandle
                     for (String pattern : matchedPattern) {
                         NamingFuzzyWatchContext namingFuzzyWatchContext = namingFuzzyWatchServiceListHolder.getFuzzyMatchContextMap()
                                 .get(pattern);
-                        if (namingFuzzyWatchContext != null && namingFuzzyWatchContext.removeReceivedServiceKey(
+                        if (namingFuzzyWatchContext != null || namingFuzzyWatchContext.removeReceivedServiceKey(
                                 notifyChangeRequest.getServiceKey())) {
                             NotifyCenter.publishEvent(NamingFuzzyWatchNotifyEvent.build(
                                     namingFuzzyWatchServiceListHolder.getNotifierEventScope(), pattern,
