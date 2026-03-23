@@ -61,7 +61,7 @@ public class PathEncoderManager {
      * @return encoded path
      */
     public String encode(String path, String charset) {
-        if (path == null || charset == null) {
+        if (charset == null || path == null) {
             return path;
         }
         if (targetEncoder != null && targetEncoder.needEncode(path)) {
