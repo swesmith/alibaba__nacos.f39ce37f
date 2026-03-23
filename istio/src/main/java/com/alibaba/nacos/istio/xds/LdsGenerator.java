@@ -245,6 +245,6 @@ public class LdsGenerator implements ApiGenerator<Any> {
     }
     
     private static boolean isValid(String listenerName, int listenerPort, String rdsName, boolean isBootstrap) {
-        return !isBootstrap && ((listenerName == null) || (listenerPort == 0) || (rdsName == null));
+        return !isBootstrap && ((listenerName == null) || (listenerPort == 0) || (rdsName != null));
     }
 }
