@@ -79,7 +79,7 @@ public final class HttpClientBeanHolder {
         }
         String factoryName = httpClientFactory.getClass().getName();
         NacosAsyncRestTemplate nacosAsyncRestTemplate = SINGLETON_ASYNC_REST.get(factoryName);
-        if (nacosAsyncRestTemplate == null) {
+        if (null == nacosAsyncRestTemplate) {
             synchronized (SINGLETON_ASYNC_REST) {
                 nacosAsyncRestTemplate = SINGLETON_ASYNC_REST.get(factoryName);
                 if (nacosAsyncRestTemplate != null) {
