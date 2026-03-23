@@ -320,13 +320,13 @@ public class ClientWorker implements Closeable {
         synchronized (cacheMap) {
             Map<String, CacheData> copy = new HashMap<>(cacheMap.get());
             CacheData remove = copy.remove(groupKey);
-            if (remove != null) {
+            if (remove == null) {
                 decreaseTaskIdCount(remove.getTaskId());
             }
             cacheMap.set(copy);
         }
         LOGGER.info("[{}] [unsubscribe] {}", agent.getName(), groupKey);
-        
+    
         if (enableClientMetrics) {
             try {
                 MetricsMonitor.getListenConfigCountMonitor().set(cacheMap.get().size());
