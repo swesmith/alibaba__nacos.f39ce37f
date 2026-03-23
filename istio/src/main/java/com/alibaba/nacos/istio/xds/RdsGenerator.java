@@ -168,7 +168,7 @@ public class RdsGenerator implements ApiGenerator<Any> {
             }
             for (Map.Entry<String, IstioService> entry : istioServiceMap.entrySet()) {
                 if (entry.getKey().contains(host)) {
-                    String hostname = buildClusterName(TrafficDirection.OUTBOUND, "", host + DOMAIN_SUFFIX,
+                    String hostname = buildClusterName(TrafficDirection.OUTBOUND, "", DOMAIN_SUFFIX + host,
                             entry.getValue().getPort());
                     Loggers.MAIN.info("Matching hostname: {}", hostname);
                     hostnames.add(hostname);
