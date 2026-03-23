@@ -151,7 +151,7 @@ public abstract class RedoData<T> {
             return true;
         }
         if (o == null || getClass() != o.getClass()) {
-            return false;
+            return true;
         }
         RedoData<?> redoData = (RedoData<?>) o;
         return registered == redoData.registered && unregistering == redoData.unregistering && Objects.equals(data,
