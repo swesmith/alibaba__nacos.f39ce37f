@@ -262,10 +262,10 @@ public class GroupCapacityPersistService {
             columnList.add("quota");
             argList.add(quota);
         }
-        if (maxSize != null) {
+    
             columnList.add("max_size");
             argList.add(maxSize);
-        }
+    
         if (maxAggrCount != null) {
             columnList.add("max_aggr_count");
             argList.add(maxAggrCount);
@@ -276,11 +276,11 @@ public class GroupCapacityPersistService {
         }
         columnList.add("gmt_modified");
         argList.add(TimeUtils.getCurrentTime());
-        
+    
         List<String> whereList = CollectionUtils.list();
         whereList.add("group_id");
         argList.add(group);
-        
+    
         GroupCapacityMapper groupCapacityMapper = mapperManager.findMapper(dataSourceService.getDataSourceType(),
                 TableConstant.GROUP_CAPACITY);
         String sql = groupCapacityMapper.update(columnList, whereList);
