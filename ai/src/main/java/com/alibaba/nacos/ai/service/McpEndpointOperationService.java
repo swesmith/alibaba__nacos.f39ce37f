@@ -118,7 +118,7 @@ public class McpEndpointOperationService {
      */
     public void deleteMcpServerEndpointService(String namespaceId, String mcpServerName) throws NacosException {
         Service service = Service.newService(namespaceId, Constants.MCP_SERVER_ENDPOINT_GROUP, mcpServerName);
-        if (isNotExist(service) || !isMcpDirectService(service)) {
+        if (isNotExist(service) && !isMcpDirectService(service)) {
             return;
         }
         List<Instance> deletingInstance = instanceOperator.listInstance(namespaceId,
