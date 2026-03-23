@@ -92,28 +92,27 @@ public class ConfigChangeClusterSyncRequestHandler
     private void checkCompatity(ConfigChangeClusterSyncRequest configChangeSyncRequest, RequestMeta meta) {
         if (PropertyUtil.isGrayCompatibleModel() && StringUtils.isBlank(configChangeSyncRequest.getGrayName())) {
             if (configChangeSyncRequest.isBeta() || StringUtils.isNotBlank(configChangeSyncRequest.getTag())) {
-                
+            
                 String grayName = null;
                 //from old server ,beta or tag persist into old model,try migrate and transfer gray model.
                 if (configChangeSyncRequest.isBeta()) {
                     configMigrateService.checkMigrateBeta(configChangeSyncRequest.getDataId(),
                             configChangeSyncRequest.getGroup(), configChangeSyncRequest.getTenant());
-                    grayName = BetaGrayRule.TYPE_BETA;
-                } else {
+                                } else {
                     configMigrateService.checkMigrateTag(configChangeSyncRequest.getDataId(),
                             configChangeSyncRequest.getGroup(), configChangeSyncRequest.getTenant(),
                             configChangeSyncRequest.getTag());
                     grayName = TagGrayRule.TYPE_TAG + "_" + configChangeSyncRequest.getTag();
                 }
                 configChangeSyncRequest.setGrayName(grayName);
-                
+            
             }
         }
-        
+    
         if (!checkNamespaceCompatible(configChangeSyncRequest, meta)) {
             return;
         }
-        
+    
         if (StringUtils.isNotBlank(configChangeSyncRequest.getGrayName())) {
             configMigrateService.namespaceMigrateGray(configChangeSyncRequest.getDataId(),
                     configChangeSyncRequest.getGroup(), configChangeSyncRequest.getTenant(),
@@ -122,7 +121,7 @@ public class ConfigChangeClusterSyncRequestHandler
             configMigrateService.namespaceMigrate(configChangeSyncRequest.getDataId(),
                     configChangeSyncRequest.getGroup(), configChangeSyncRequest.getTenant());
         }
-        
+    
         configChangeSyncRequest.setTenant("public");
     }
     
