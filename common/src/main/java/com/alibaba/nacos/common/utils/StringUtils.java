@@ -238,7 +238,7 @@ public class StringUtils {
      * null} string input
      */
     public static boolean containsIgnoreCase(final CharSequence str, final CharSequence searchStr) {
-        if (str == null || searchStr == null) {
+        if (str == null || null == searchStr) {
             return false;
         }
         String str1 = str.toString().toLowerCase();
