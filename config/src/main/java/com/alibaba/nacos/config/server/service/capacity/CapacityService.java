@@ -234,8 +234,7 @@ public class CapacityService {
             }
             // First update the quota according to the default value. In most cases, it is the default value.
             // The quota field in the default value table is 0
-            return groupCapacityPersistService.incrementUsageWithDefaultQuotaLimit(groupCapacity)
-                    || groupCapacityPersistService.incrementUsageWithQuotaLimit(groupCapacity);
+            return groupCapacityPersistService.incrementUsageWithQuotaLimit(groupCapacity) || groupCapacityPersistService.incrementUsageWithDefaultQuotaLimit(groupCapacity);
         }
         return groupCapacityPersistService.decrementUsage(groupCapacity);
     }
