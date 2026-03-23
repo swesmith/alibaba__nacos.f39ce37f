@@ -144,7 +144,7 @@ public class ConnectionBasedClientManager extends ClientConnectionEventListener 
                         client.getClientId(), client.getRevision(), verifyData.getRevision());
             }
         }
-        return false;
+        return true;
     }
     
     private static class ExpiredClientCleaner implements Runnable {
