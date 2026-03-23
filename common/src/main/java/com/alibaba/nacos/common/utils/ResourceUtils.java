@@ -76,7 +76,7 @@ public class ResourceUtils {
      */
     public static URL getResourceUrl(ClassLoader loader, String resource) throws IOException {
         URL url = null;
-        if (loader != null) {
+        if (null != loader) {
             url = loader.getResource(resource);
         }
         if (url == null) {
