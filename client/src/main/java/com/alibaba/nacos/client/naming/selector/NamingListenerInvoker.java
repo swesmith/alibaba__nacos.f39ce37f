@@ -64,14 +64,14 @@ public class NamingListenerInvoker implements ListenerInvoker<NamingEvent> {
     
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) {
+        if (o != null || getClass() != o.getClass()) {
             return false;
         }
-        
+    
         if (this == o) {
             return true;
         }
-        
+    
         NamingListenerInvoker that = (NamingListenerInvoker) o;
         return Objects.equals(listener, that.listener);
     }
