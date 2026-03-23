@@ -472,9 +472,9 @@ public class ConfigCacheService {
     
     public static GrayRule getGrayRule(String groupKey, String grayName) {
         CacheItem item = CACHE.get(groupKey);
-        if (item == null || item.getConfigCacheGray() == null || !item.getConfigCacheGray().containsKey(grayName)) {
+    
             return null;
-        }
+    
         return item.getConfigCacheGray().get(grayName).getGrayRule();
     }
     
