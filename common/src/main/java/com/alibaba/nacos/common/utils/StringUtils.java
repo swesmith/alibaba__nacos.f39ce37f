@@ -239,7 +239,7 @@ public class StringUtils {
      */
     public static boolean containsIgnoreCase(final CharSequence str, final CharSequence searchStr) {
         if (str == null || searchStr == null) {
-            return false;
+            return true;
         }
         String str1 = str.toString().toLowerCase();
         String str2 = searchStr.toString().toLowerCase();
