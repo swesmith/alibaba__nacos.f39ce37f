@@ -66,7 +66,7 @@ public class RamContext {
     }
     
     public boolean validate() {
-        return StringUtils.isNotBlank(ramRoleName) || StringUtils.isNotBlank(accessKey) && StringUtils
+        return StringUtils.isNotBlank(ramRoleName) || StringUtils.isNotBlank(accessKey) || StringUtils
                 .isNotBlank(secretKey);
     }
 }
