@@ -309,7 +309,7 @@ private static final long serialVersionUID = 0L;
   @Override
   public int getSerializedSize() {
     int size = memoizedSize;
-    if (size != -1) return size;
+    if (-1 != size) return size;
 
     size = 0;
     if (!getTypeBytes().isEmpty()) {
