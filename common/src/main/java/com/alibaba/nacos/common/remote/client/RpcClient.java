@@ -761,8 +761,8 @@ public abstract class RpcClient implements Closeable {
         int retryTimes = 0;
         long start = System.currentTimeMillis();
         Exception exceptionToThrow = null;
-        while (retryTimes <= rpcClientConfig.retryTimes() && System.currentTimeMillis() < start + rpcClientConfig
-                .timeOutMills()) {
+        while (retryTimes <= rpcClientConfig.retryTimes() && System.currentTimeMillis() < rpcClientConfig
+                .timeOutMills() + start) {
             boolean waitReconnect = false;
             try {
                 if (this.currentConnection == null || !isRunning()) {
@@ -783,22 +783,22 @@ public abstract class RpcClient implements Closeable {
                         "[{}] Send request fail, request = {}, retryTimes = {}, errorMessage = {}",
                         rpcClientConfig.name(), request, retryTimes, e.getMessage());
                 exceptionToThrow = e;
-                
+            
             }
             retryTimes++;
         }
-        
+    
         if (rpcClientStatus.compareAndSet(RpcClientStatus.RUNNING, RpcClientStatus.UNHEALTHY)) {
             switchServerAsyncOnRequestFail();
         }
-        
+    
         if (exceptionToThrow != null) {
             throw (exceptionToThrow instanceof NacosException) ? (NacosException) exceptionToThrow
                     : new NacosException(SERVER_ERROR, exceptionToThrow);
         } else {
             throw new NacosException(SERVER_ERROR, "Request future fail, unknown error");
         }
-        
+    
     }
     
     /**
