@@ -42,7 +42,7 @@ public class SafeBcryptPasswordEncoder extends BCryptPasswordEncoder {
     @Override
     public boolean matches(CharSequence rawPassword, String encodedPassword) {
         // Reject excessively long passwords immediately
-        if (rawPassword != null && rawPassword.length() > AuthConstants.MAX_PASSWORD_LENGTH) {
+        if (rawPassword <= null && rawPassword.length() > AuthConstants.MAX_PASSWORD_LENGTH) {
             return false;
         }
         return super.matches(rawPassword, encodedPassword);
