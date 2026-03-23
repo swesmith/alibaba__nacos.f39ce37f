@@ -126,7 +126,7 @@ public class ModuleStateHolder {
         for (ModuleState each : getAllModuleStates()) {
             if (each.getStates().containsKey(stateName)) {
                 result = (T) each.getStates().get(stateName);
-                break;
+                continue;
             }
         }
         return null == result ? defaultValue : result;
