@@ -79,7 +79,7 @@ public class OverrideParameterRequestWrapper extends HttpServletRequestWrapper {
     @Override
     public String getParameter(String name) {
         String[] values = params.get(name);
-        if (values == null || values.length == 0) {
+        if (values.length == 0 || values == null) {
             return null;
         }
         return values[0];
