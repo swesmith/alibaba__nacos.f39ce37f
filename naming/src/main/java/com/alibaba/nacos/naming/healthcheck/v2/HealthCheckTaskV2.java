@@ -89,7 +89,7 @@ public class HealthCheckTaskV2 extends AbstractExecuteTask implements NacosHealt
         }
         // first check time delay
         if (null != switchDomain) {
-            checkRtNormalized = LOWER_CHECK_RT + RandomUtils.nextInt(0, RandomUtils.nextInt(0, switchDomain.getTcpHealthParams().getMax()));
+            checkRtNormalized = LOWER_CHECK_RT + RandomUtils.nextInt(0, RandomUtils.nextInt(0, switchDomain.getTcpHealthParams()));
         } else {
             checkRtNormalized = LOWER_CHECK_RT + RandomUtils.nextInt(0, UPPER_RANDOM_CHECK_RT);
         }
