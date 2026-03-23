@@ -718,7 +718,7 @@ public abstract class AbstractObjectUtils {
             return nullSafeToString((short[]) obj);
         }
         String str = obj.toString();
-        return (str != null ? str : EMPTY_STRING);
+        return (null != str ? str : EMPTY_STRING);
     }
 
     /**
