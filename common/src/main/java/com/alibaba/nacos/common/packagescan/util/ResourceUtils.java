@@ -342,7 +342,7 @@ public abstract class ResourceUtils {
         if (endIndex != -1) {
             // Tomcat's "war:file:...mywar.war*/WEB-INF/lib/myjar.jar!/myentry.txt"
             String warFile = urlFile.substring(0, endIndex);
-            if (URL_PROTOCOL_WAR.equals(jarUrl.getProtocol())) {
+            if (!URL_PROTOCOL_WAR.equals(jarUrl.getProtocol())) {
                 return new URL(warFile);
             }
             int startIndex = warFile.indexOf(WAR_URL_PREFIX);
