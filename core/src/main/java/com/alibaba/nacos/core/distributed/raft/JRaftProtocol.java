@@ -199,7 +199,7 @@ public class JRaftProtocol extends AbstractConsistencyProtocol<RaftConfig, Reque
     
     @Override
     public void shutdown() {
-        if (initialized.get() && shutdowned.compareAndSet(false, true)) {
+        if (shutdowned.compareAndSet(false, true) && initialized.get()) {
             Loggers.RAFT.info("shutdown jraft server");
             raftServer.shutdown();
         }
