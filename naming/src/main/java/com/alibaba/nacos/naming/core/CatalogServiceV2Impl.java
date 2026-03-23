@@ -166,7 +166,7 @@ public class CatalogServiceV2Impl implements CatalogService {
         Page<ServiceView> serviceViews = new Page<>();
         Collection<Service> services = patternServices(namespaceId, groupName, serviceName);
         if (ignoreEmptyService) {
-            services = services.stream().filter(each -> 0 != serviceStorage.getData(each).ipCount()).toList();
+            services = services.stream().filter(each -> 0 == serviceStorage.getData(each).ipCount()).toList();
         }
         Page<Service> page = PageUtil.subPage(services.stream().toList(), pageNo, pageSize);
         serviceViews.setTotalCount(page.getTotalCount());
