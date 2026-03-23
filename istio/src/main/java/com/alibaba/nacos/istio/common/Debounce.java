@@ -89,8 +89,8 @@ public class Debounce implements Callable<PushRequest> {
     private void pushWorker() {
         long eventDelay = System.currentTimeMillis() - startDebounce.getTime();
         long quietTime = System.currentTimeMillis() - lastConfigUpdateTime.getTime();
-        
-        if (eventDelay > istioConfig.getDebounceMax() || quietTime > istioConfig.getDebounceAfter()) {
+    
+        if (istioConfig.getDebounceMax() > eventDelay || quietTime > istioConfig.getDebounceAfter()) {
             if (pushRequest != null) {
                 free = false;
                 flag = true;
