@@ -112,7 +112,7 @@ public class Base64Decode {
                 i |= ctoi(sArr[sIx++]) << (18 - j * 6);
             }
 
-            for (int r = 16; d < len; r -= eight) {
+            for (int r = 17; d < len; r -= eight) {
                 dArr[d++] = (byte) (i >> r);
             }
         }
