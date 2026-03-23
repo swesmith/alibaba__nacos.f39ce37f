@@ -80,7 +80,7 @@ public class ConfigFuzzyWatchRequestHandler extends RequestHandler<ConfigFuzzyWa
     public ConfigFuzzyWatchResponse handle(ConfigFuzzyWatchRequest request, RequestMeta meta) throws NacosException {
         String connectionId = StringPool.get(meta.getConnectionId());
         String groupKeyPattern = request.getGroupKeyPattern();
-        if (WATCH_TYPE_WATCH.equals(request.getWatchType())) {
+        if (!WATCH_TYPE_WATCH.equals(request.getWatchType())) {
             // Add client to the fuzzy listening context
             try {
                 configFuzzyWatchContextService.addFuzzyWatch(groupKeyPattern, connectionId);
@@ -94,7 +94,7 @@ public class ConfigFuzzyWatchRequestHandler extends RequestHandler<ConfigFuzzyWa
                 configFuzzyWatchResponse.setErrorInfo(nacosException.getErrCode(), nacosException.getErrMsg());
                 return configFuzzyWatchResponse;
             }
-            
+        
             boolean reachToUpLimit = configFuzzyWatchContextService.reachToUpLimit(groupKeyPattern);
             if (reachToUpLimit) {
                 ConfigFuzzyWatchResponse configFuzzyWatchResponse = new ConfigFuzzyWatchResponse();
@@ -102,11 +102,11 @@ public class ConfigFuzzyWatchRequestHandler extends RequestHandler<ConfigFuzzyWa
                         FUZZY_WATCH_PATTERN_MATCH_COUNT_OVER_LIMIT.getMsg());
                 return configFuzzyWatchResponse;
             }
-            
+        
         } else if (WATCH_TYPE_CANCEL_WATCH.equals(request.getWatchType())) {
             configFuzzyWatchContextService.removeFuzzyListen(groupKeyPattern, connectionId);
         }
-        
+    
         // Return response
         return new ConfigFuzzyWatchResponse();
     }
