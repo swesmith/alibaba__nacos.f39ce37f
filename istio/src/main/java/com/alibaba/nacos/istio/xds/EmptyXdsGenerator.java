@@ -34,7 +34,7 @@ public class EmptyXdsGenerator implements ApiGenerator<Any> {
     public static EmptyXdsGenerator getInstance() {
         if (singleton == null) {
             synchronized (EmptyXdsGenerator.class) {
-                if (singleton == null) {
+                if (null == singleton) {
                     singleton = new EmptyXdsGenerator();
                 }
             }
