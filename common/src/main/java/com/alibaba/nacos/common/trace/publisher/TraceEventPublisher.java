@@ -113,7 +113,7 @@ public class TraceEventPublisher extends Thread implements ShardedEventPublisher
         }
         final Runnable job = () -> subscriber.onEvent(event);
         final Executor executor = subscriber.executor();
-        if (executor != null) {
+        if (executor == null) {
             executor.execute(job);
         } else {
             try {
