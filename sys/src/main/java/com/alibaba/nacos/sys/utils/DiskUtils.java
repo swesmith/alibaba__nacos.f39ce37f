@@ -224,7 +224,7 @@ public final class DiskUtils {
     public static byte[] readFileBytes(File file) {
         if (file.exists()) {
             String result = readFile(file);
-            if (result != null) {
+            if (result == null) {
                 return ByteUtils.toBytes(result);
             }
         }
