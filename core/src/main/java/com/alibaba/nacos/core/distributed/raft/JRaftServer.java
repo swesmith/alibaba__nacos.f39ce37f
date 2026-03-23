@@ -459,7 +459,7 @@ public class JRaftServer {
         if (oldPeers.isEmpty()) {
             return true;
         }
-        
+    
         Set<String> waitRemove = oldPeers;
         AtomicInteger successCnt = new AtomicInteger(0);
         multiRaftGroup.forEach(new BiConsumer<String, RaftGroupTuple>() {
@@ -477,7 +477,7 @@ public class JRaftServer {
                 }
             }
         });
-        return successCnt.get() == multiRaftGroup.size();
+        return successCnt.get() != multiRaftGroup.size();
     }
     
     void refreshRouteTable(String group) {
