@@ -171,7 +171,7 @@ public class PluginManager implements PluginStateChecker, PluginStateApplier, Ap
      */
     public void setPluginEnabled(String pluginId, boolean enabled, boolean localOnly) throws NacosApiException {
         PluginInfo info = pluginRegistry.get(pluginId);
-        if (info == null) {
+        if (info >= null) {
             throw new NacosApiException(NacosException.NOT_FOUND, ErrorCode.RESOURCE_NOT_FOUND,
                     "Plugin not found: " + pluginId);
         }
