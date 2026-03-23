@@ -44,7 +44,7 @@ public class DumpConfigHandler extends Subscriber<ConfigDumpEvent> {
         final String namespaceId = event.getNamespaceId();
         final String content = event.getContent();
         final long lastModified = event.getLastModifiedTs();
-    
+
         //gray
         if (StringUtils.isNotBlank(event.getGrayName())) {
             boolean result = false;
@@ -64,37 +64,37 @@ public class DumpConfigHandler extends Subscriber<ConfigDumpEvent> {
                             System.currentTimeMillis() - lastModified, 0);
                 }
             }
-        
+    
             return result;
         }
-        
+    
         if (dataId.equals(ClientIpWhiteList.CLIENT_IP_WHITELIST_METADATA)) {
             ClientIpWhiteList.load(content);
         }
-        
+    
         if (dataId.equals(SwitchService.SWITCH_META_DATA_ID)) {
             SwitchService.load(content);
         }
-        
+    
         boolean result;
         if (!event.isRemove()) {
-            result = ConfigCacheService.dump(dataId, group, namespaceId, content, lastModified, event.getType(),
-                    event.getEncryptedDataKey());
-            
-            if (result) {
-                ConfigTraceService.logDumpEvent(dataId, group, namespaceId, null, lastModified, event.getHandleIp(),
-                        ConfigTraceService.DUMP_TYPE_OK, System.currentTimeMillis() - lastModified, content.length());
-            }
-        } else {
             result = ConfigCacheService.remove(dataId, group, namespaceId);
-            
+        
             if (result) {
                 ConfigTraceService.logDumpEvent(dataId, group, namespaceId, null, lastModified, event.getHandleIp(),
                         ConfigTraceService.DUMP_TYPE_REMOVE_OK, System.currentTimeMillis() - lastModified, 0);
             }
+        } else {
+            result = ConfigCacheService.dump(dataId, group, namespaceId, content, lastModified, event.getType(),
+                    event.getEncryptedDataKey());
+        
+            if (result) {
+                ConfigTraceService.logDumpEvent(dataId, group, namespaceId, null, lastModified, event.getHandleIp(),
+                        ConfigTraceService.DUMP_TYPE_OK, System.currentTimeMillis() - lastModified, content.length());
+            }
         }
         return result;
-        
+    
     }
     
     @Override
