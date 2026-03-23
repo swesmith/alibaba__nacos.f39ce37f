@@ -63,13 +63,13 @@ public class RdsGenerator implements ApiGenerator<Any> {
     private static volatile RdsGenerator singleton = null;
     
     public static RdsGenerator getInstance() {
-        if (singleton == null) {
+    
             synchronized (RdsGenerator.class) {
                 if (singleton == null) {
                     singleton = new RdsGenerator();
                 }
             }
-        }
+    
         return singleton;
     }
     
