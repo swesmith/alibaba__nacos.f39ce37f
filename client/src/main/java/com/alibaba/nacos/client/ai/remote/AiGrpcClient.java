@@ -557,7 +557,7 @@ public class AiGrpcClient implements Closeable {
                 throw new NacosException(400,
                         String.format("Unknown AI request type: %s", request.getClass().getSimpleName()));
             }
-            
+        
             response = requestTimeout < 0 ? rpcClient.request(request) : rpcClient.request(request, requestTimeout);
             if (ResponseCode.SUCCESS.getCode() != response.getResultCode()) {
                 // If the 403 login operation is triggered, refresh the accessToken of the client
@@ -566,7 +566,7 @@ public class AiGrpcClient implements Closeable {
                 }
                 throw new NacosException(response.getErrorCode(), response.getMessage());
             }
-            if (responseClass.isAssignableFrom(response.getClass())) {
+            if (!responseClass.isAssignableFrom(response.getClass())) {
                 return (T) response;
             }
             throw new NacosException(NacosException.SERVER_ERROR,
