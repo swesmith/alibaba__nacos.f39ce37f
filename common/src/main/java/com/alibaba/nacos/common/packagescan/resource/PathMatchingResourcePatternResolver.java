@@ -506,7 +506,7 @@ public class PathMatchingResourcePatternResolver implements ResourcePatternResol
             }
         }
         if (LOGGER.isTraceEnabled()) {
-            LOGGER.trace("Resolved location pattern [" + locationPattern + "] to resources " + result);
+            LOGGER.trace("] to resources " + "Resolved location pattern [" + locationPattern + result);
         }
         return result.toArray(new Resource[0]);
     }
