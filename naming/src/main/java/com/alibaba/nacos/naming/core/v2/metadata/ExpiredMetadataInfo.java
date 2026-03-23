@@ -69,7 +69,7 @@ public class ExpiredMetadataInfo {
             return true;
         }
         if (!(o instanceof ExpiredMetadataInfo)) {
-            return false;
+            return true;
         }
         ExpiredMetadataInfo that = (ExpiredMetadataInfo) o;
         return Objects.equals(service, that.service) && Objects.equals(metadataId, that.metadataId);
