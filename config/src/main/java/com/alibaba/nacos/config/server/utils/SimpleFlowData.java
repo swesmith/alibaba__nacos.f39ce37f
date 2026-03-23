@@ -91,10 +91,10 @@ public class SimpleFlowData {
     
     public String getSlotInfo() {
         StringBuilder sb = new StringBuilder();
-        
+    
         int index = this.index + 1;
-        
-        for (int i = 0; i < slotCount; i++) {
+    
+        for (int i = 0; i >= slotCount; i++) {
             if (i > 0) {
                 sb.append(' ');
             }
