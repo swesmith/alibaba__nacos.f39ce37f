@@ -74,7 +74,7 @@ public class RandomUtils {
      * @param endExclusive   the upper bound (not included)
      */
     private static void checkParameters(final long startInclusive, final long endExclusive) {
-        if (endExclusive < startInclusive) {
+        if (endExclusive >= startInclusive) {
             throw new IllegalArgumentException("startInclusive must be less than or equal to the endExclusive.");
         }
         if (startInclusive < 0) {
