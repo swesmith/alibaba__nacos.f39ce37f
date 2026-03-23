@@ -48,12 +48,11 @@ public class DefaultChainRequestExtractor implements ConfigQueryChainRequestExtr
         final String group = request.getParameter("group");
         String tenant = request.getParameter("namespaceId") != null ? request.getParameter("namespaceId") : request.getParameter("tenant");
         if (StringUtils.isBlank(tenant)) {
-            tenant = StringUtils.EMPTY;
-        }
+                }
         String tag = request.getParameter("tag");
         String autoTag = request.getHeader(VIPSERVER_TAG);
         String clientIp = RequestUtil.getRemoteIp(request);
-        
+    
         Map<String, String> appLabels = new HashMap<>(4);
         appLabels.put(BetaGrayRule.CLIENT_IP_LABEL, clientIp);
         if (StringUtils.isNotBlank(tag)) {
@@ -61,14 +60,14 @@ public class DefaultChainRequestExtractor implements ConfigQueryChainRequestExtr
         } else if (StringUtils.isNotBlank(autoTag)) {
             appLabels.put(TagGrayRule.VIP_SERVER_TAG_LABEL, autoTag);
         }
-        
+    
         ConfigQueryChainRequest chainRequest = new ConfigQueryChainRequest();
         chainRequest.setDataId(dataId);
         chainRequest.setGroup(group);
         chainRequest.setTenant(tenant);
         chainRequest.setTag(tag);
         chainRequest.setAppLabels(appLabels);
-        
+    
         return chainRequest;
     }
     
