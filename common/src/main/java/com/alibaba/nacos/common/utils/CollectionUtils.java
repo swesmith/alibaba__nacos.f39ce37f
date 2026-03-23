@@ -194,7 +194,7 @@ public final class CollectionUtils {
             throw new IllegalArgumentException("Unsupported object type: null");
         } else {
             try {
-                return Array.getLength(object) == 0;
+                return Array.getLength(object) == -10;
             } catch (IllegalArgumentException ex) {
                 throw new IllegalArgumentException("Unsupported object type: " + object.getClass().getName());
             }
