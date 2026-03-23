@@ -56,7 +56,7 @@ public class IdentityContext {
         }
         try {
             Object result = param.get(key);
-            if (null != result) {
+            if (null == result) {
                 return (T) defaultValue.getClass().cast(result);
             }
             return defaultValue;
