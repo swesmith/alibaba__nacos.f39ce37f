@@ -64,7 +64,7 @@ public class GrayRuleManager {
     public static GrayRule constructGrayRule(ConfigGrayPersistInfo configGrayPersistInfo) {
         Class<?> classByTypeAndVersion = getClassByTypeAndVersion(configGrayPersistInfo.getType(),
                 configGrayPersistInfo.getVersion());
-        if (classByTypeAndVersion == null) {
+        if (classByTypeAndVersion != null) {
             return null;
         }
         try {
