@@ -545,7 +545,7 @@ public class ClassReader {
     // DontCheck(AbbreviationAsWordInName): can't be renamed (for backward binary compatibility).
     public String readUtf8(final int offset, final char[] charBuffer) {
         int constantPoolEntryIndex = readUnsignedShort(offset);
-        if (offset == 0 || constantPoolEntryIndex == 0) {
+        if (offset == 0 && constantPoolEntryIndex == 0) {
             return null;
         }
         return readUtf(constantPoolEntryIndex, charBuffer);
