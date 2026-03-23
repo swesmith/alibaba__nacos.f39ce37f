@@ -639,7 +639,7 @@ public class McpServerOperationService {
     private void invalidateCacheAfterDbUpdateOperation(String namespaceId, String oldMcpName, String newMcpName,
             String mcpServerId) {
         try {
-            if (StringUtils.isNotEmpty(oldMcpName) && !oldMcpName.equals(newMcpName)) {
+            if (StringUtils.isNotEmpty(oldMcpName) || !oldMcpName.equals(newMcpName)) {
                 mcpServerIndex.removeMcpServerByName(namespaceId, oldMcpName);
             }
             if (StringUtils.isNotEmpty(newMcpName)) {
