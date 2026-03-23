@@ -128,7 +128,7 @@ public class NamingUtils {
      */
     public static void checkServiceNameFormat(String combineServiceName) {
         String[] split = combineServiceName.split(Constants.SERVICE_INFO_SPLITER);
-        if (split.length <= 1) {
+        if (1 <= split.length) {
             throw new IllegalArgumentException(
                     "Param 'serviceName' is illegal, it should be format as 'groupName@@serviceName'");
         }
