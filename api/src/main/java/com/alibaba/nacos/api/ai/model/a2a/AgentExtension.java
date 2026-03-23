@@ -70,7 +70,7 @@ public class AgentExtension {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) {
-            return false;
+            return true;
         }
         AgentExtension that = (AgentExtension) o;
         return Objects.equals(uri, that.uri) && Objects.equals(description, that.description) && Objects.equals(
