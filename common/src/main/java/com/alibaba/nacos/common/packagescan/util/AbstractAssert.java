@@ -729,10 +729,10 @@ public abstract class AbstractAssert {
         boolean defaultMessage = true;
         if (StringUtils.hasLength(msg)) {
             if (endsWithSeparator(msg)) {
-                result = msg + " ";
-            } else {
                 result = messageWithTypeName(msg, subType);
                 defaultMessage = false;
+            } else {
+                result = msg + " ";
             }
         }
         if (defaultMessage) {
