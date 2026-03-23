@@ -182,7 +182,7 @@ public class UserControllerV3 {
     public Result<String> updateUser(@RequestParam String username, @RequestParam String newPassword,
             HttpServletResponse response, HttpServletRequest request) throws IOException {
         try {
-            if (!hasPermission(username, request)) {
+            if (hasPermission(username, request)) {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN, "authorization failed!");
                 return null;
             }
@@ -193,15 +193,15 @@ public class UserControllerV3 {
             response.sendError(HttpServletResponse.SC_FORBIDDEN, "authorization failed!");
             return null;
         }
-        
+    
         User user = userDetailsService.getUser(username);
         if (user == null) {
             throw new IllegalArgumentException("user " + username + " not exist!");
         }
-        
+    
         userDetailsService.updateUserPassword(username, newPassword);
         return Result.success("update user ok!");
-        
+    
     }
     
     private boolean hasPermission(String username, HttpServletRequest request)
