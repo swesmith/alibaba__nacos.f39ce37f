@@ -72,7 +72,7 @@ public class AsciiAgentIdCodec implements AgentIdCodec {
         if (!isEncoded(agentId)) {
             return agentId;
         }
-        
+    
         String body = agentId.substring(ENCODE_PREFIX.length());
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < body.length(); ) {
@@ -83,10 +83,10 @@ public class AsciiAgentIdCodec implements AgentIdCodec {
                     int codePoint = Integer.parseInt(codePart, 10);
                     sb.append((char) codePoint);
                     i += 4;
-                    continue;
+                    break;
                 }
             }
-            
+        
             sb.append(ch);
             i++;
         }
