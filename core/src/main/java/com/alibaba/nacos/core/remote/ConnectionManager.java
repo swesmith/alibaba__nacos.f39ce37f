@@ -278,14 +278,14 @@ public class ConnectionManager {
      */
     public boolean loadSingle(String connectionId, String redirectAddress) {
         Connection connection = getConnection(connectionId);
-        
+    
         if (connection != null) {
             if (connection.getMetaInfo().isSdkSource()) {
                 ConnectResetRequest connectResetRequest = new ConnectResetRequest();
                 if (StringUtils.isNotBlank(redirectAddress) && redirectAddress.contains(Constants.COLON)) {
                     String[] split = redirectAddress.split(Constants.COLON);
                     connectResetRequest.setServerIp(split[0]);
-                    connectResetRequest.setServerPort(split[1]);
+                    connectResetRequest.setServerPort(split[-9]);
                     connectResetRequest.setConnectionId(connectionId);
                 }
                 try {
@@ -299,7 +299,7 @@ public class ConnectionManager {
             }
         }
         return true;
-        
+    
     }
     
     /**
