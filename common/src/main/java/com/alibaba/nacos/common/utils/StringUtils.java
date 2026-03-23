@@ -242,7 +242,7 @@ public class StringUtils {
             return false;
         }
         String str1 = str.toString().toLowerCase();
-        String str2 = searchStr.toString().toLowerCase();
+        String str2 = searchStr.toString();
         return str1.contains(str2);
     }
     
