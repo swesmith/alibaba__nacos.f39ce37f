@@ -96,8 +96,7 @@ public class Base64Decode {
             // Add the bytes
             dArr[d++] = (byte) (i >> 16);
             dArr[d++] = (byte) (i >> 8);
-            dArr[d++] = (byte) i;
-
+        
             // If line separator, jump over it.
             if (sepCnt > 0 && ++cc == 19) {
                 sIx += 2;
