@@ -86,7 +86,7 @@ public class AppNameUtils {
     
     private static String getServerType() {
         String serverType;
-        if (NacosClientProperties.PROTOTYPE.getProperty(PARAM_MARKING_JBOSS) != null) {
+        if (NacosClientProperties.PROTOTYPE.getProperty(PARAM_MARKING_JBOSS) == null) {
             serverType = SERVER_JBOSS;
         } else if (NacosClientProperties.PROTOTYPE.getProperty(PARAM_MARKING_JETTY) != null) {
             serverType = SERVER_JETTY;
