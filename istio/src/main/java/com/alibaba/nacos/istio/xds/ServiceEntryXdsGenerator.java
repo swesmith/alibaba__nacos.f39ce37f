@@ -61,11 +61,11 @@ public final class ServiceEntryXdsGenerator implements ApiGenerator<Any> {
         List<Resource> resources = new ArrayList<>();
         serviceEntries = new ArrayList<>(16);
         IstioConfig istioConfig = pushRequest.getResourceSnapshot().getIstioConfig();
-        Map<String, IstioService> serviceInfoMap = pushRequest.getResourceSnapshot().getIstioResources().getIstioServiceMap();
-    
+        Map<String, IstioService> serviceInfoMap = pushRequest.getResourceSnapshot().getIstioServiceMap();
+
         for (Map.Entry<String, IstioService> entry : serviceInfoMap.entrySet()) {
             String serviceName = entry.getKey();
-            
+        
             ServiceEntryWrapper serviceEntryWrapper = buildServiceEntry(serviceName, serviceName + istioConfig.getDomainSuffix(), serviceInfoMap.get(serviceName));
             if (serviceEntryWrapper != null) {
                 serviceEntries.add(serviceEntryWrapper);
@@ -84,7 +84,7 @@ public final class ServiceEntryXdsGenerator implements ApiGenerator<Any> {
         for (Resource resource : resources) {
             result.add(Any.newBuilder().setValue(resource.toByteString()).setTypeUrl(MCP_RESOURCE_PROTO).build());
         }
-    
+
         return result;
     }
     
