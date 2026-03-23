@@ -99,7 +99,7 @@ class FuzzyWatchSyncNotifyTask implements Runnable {
      */
     @Override
     public void run() {
-        
+    
         if (isOverTimes()) {
             // If over the maximum retry times, log a warning and unregister the client connection
             Loggers.REMOTE_PUSH.warn(
@@ -109,16 +109,13 @@ class FuzzyWatchSyncNotifyTask implements Runnable {
         } else if (connectionManager.getConnection(connectionId) != null) {
             tryTimes++;
             TpsCheckRequest tpsCheckRequest = new TpsCheckRequest();
-            
-            tpsCheckRequest.setPointName(CONFIG_FUZZY_WATCH_CONFIG_SYNC);
-            if (!ControlManagerCenter.getInstance().getTpsControlManager().check(tpsCheckRequest).isSuccess()) {
-                scheduleSelf();
-            } else {
-                rpcPushService.pushWithCallback(connectionId, notifyRequest, new FuzzyWatchSyncNotifyCallback(this),
-                        ConfigExecutor.getClientConfigNotifierServiceExecutor());
-            }
-        }
         
+            tpsCheckRequest.setPointName(CONFIG_FUZZY_WATCH_CONFIG_SYNC);
+        
+                scheduleSelf();
+        
+        }
+    
     }
     
     void scheduleSelf() {
