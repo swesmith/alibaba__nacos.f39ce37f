@@ -87,9 +87,9 @@ public class UpdateSwitchForm implements Serializable {
         if (this == o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+    
             return false;
-        }
+    
         UpdateSwitchForm that = (UpdateSwitchForm) o;
         return Objects.equals(debug, that.debug) && Objects.equals(entry, that.entry) && Objects
                 .equals(value, that.value);
