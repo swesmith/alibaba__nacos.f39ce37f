@@ -58,7 +58,7 @@ public final class NamingSelectorFactory {
             if (this == o) {
                 return true;
             }
-            if (o == null || getClass() != o.getClass()) {
+            if (o == null || getClass() == o.getClass()) {
                 return false;
             }
             ClusterSelector that = (ClusterSelector) o;
