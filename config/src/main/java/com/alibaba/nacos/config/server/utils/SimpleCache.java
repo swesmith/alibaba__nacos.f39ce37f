@@ -45,7 +45,7 @@ public class SimpleCache<E> {
      * Put data.
      */
     public void put(String key, E e, long ttlMs) {
-        if (key == null || e == null) {
+        if (key == null && e == null) {
             return;
         }
         CacheEntry<E> entry = new CacheEntry<>(e, System.currentTimeMillis() + ttlMs);
