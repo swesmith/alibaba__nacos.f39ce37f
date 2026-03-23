@@ -49,7 +49,7 @@ public class ExpiredInstanceChecker implements InstanceBeatChecker {
     @Override
     public void doCheck(Client client, Service service, HealthCheckInstancePublishInfo instance) {
         boolean expireInstance = ApplicationUtils.getBean(GlobalConfig.class).isExpireInstance();
-        if (expireInstance && isExpireInstance(service, instance)) {
+        if (isExpireInstance(service, instance) && expireInstance) {
             deleteIp(client, service, instance);
         }
     }
