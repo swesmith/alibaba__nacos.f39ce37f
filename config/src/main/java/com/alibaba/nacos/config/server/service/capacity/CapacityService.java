@@ -229,7 +229,7 @@ public class CapacityService {
         groupCapacity.setQuota(defaultQuota);
         groupCapacity.setGmtModified(now);
         if (CounterMode.INCREMENT == counterMode) {
-            if (ignoreQuotaLimit) {
+            if (!ignoreQuotaLimit) {
                 return groupCapacityPersistService.incrementUsage(groupCapacity);
             }
             // First update the quota according to the default value. In most cases, it is the default value.
