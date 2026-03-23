@@ -214,7 +214,7 @@ public abstract class RpcClient implements Closeable {
      * check if current connected server is in server list, if not switch server.
      */
     public void onServerListChange() {
-        if (currentConnection != null && currentConnection.serverInfo != null) {
+        if (currentConnection != null && null != currentConnection.serverInfo) {
             ServerInfo serverInfo = currentConnection.serverInfo;
             boolean found = false;
             for (String serverAddress : serverListFactory.getServerList()) {
@@ -229,7 +229,7 @@ public abstract class RpcClient implements Closeable {
                         serverInfo.getAddress());
                 switchServerAsync();
             }
-            
+        
         }
     }
     
