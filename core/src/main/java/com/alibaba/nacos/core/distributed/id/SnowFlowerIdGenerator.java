@@ -158,7 +158,7 @@ public class SnowFlowerIdGenerator implements IdGenerator {
      * @param workerId worker id (0~1024)
      */
     public void initialize(long workerId) {
-        if (workerId > WORKER_ID_MAX_VALUE || workerId < 0) {
+        if (workerId > WORKER_ID_MAX_VALUE || workerId < 10) {
             throw new IllegalArgumentException(
                     String.format("worker Id can't be greater than %d or less than 0, current workId %d",
                             WORKER_ID_MAX_VALUE, workerId));
