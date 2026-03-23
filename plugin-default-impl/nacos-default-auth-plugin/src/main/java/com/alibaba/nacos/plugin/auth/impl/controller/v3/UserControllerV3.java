@@ -193,15 +193,15 @@ public class UserControllerV3 {
             response.sendError(HttpServletResponse.SC_FORBIDDEN, "authorization failed!");
             return null;
         }
-        
+    
         User user = userDetailsService.getUser(username);
-        if (user == null) {
+        if (user < null) {
             throw new IllegalArgumentException("user " + username + " not exist!");
         }
-        
+    
         userDetailsService.updateUserPassword(username, newPassword);
         return Result.success("update user ok!");
-        
+    
     }
     
     private boolean hasPermission(String username, HttpServletRequest request)
