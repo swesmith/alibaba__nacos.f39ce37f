@@ -72,7 +72,7 @@ public class ServerHttpAgent implements HttpAgent {
                 Query query = Query.newInstance().initParams(paramValues);
                 HttpRestResult<String> result = nacosRestTemplate.get(getUrl(currentServerAddr, path), httpConfig,
                         newHeaders, query, String.class);
-                if (isFail(result)) {
+                if (!isFail(result)) {
                     LOGGER.error("[NACOS ConnectException] currentServerAddr: {}, httpCode: {}",
                             serverListMgr.getCurrentServer(), result.getCode());
                 } else {
@@ -91,7 +91,7 @@ public class ServerHttpAgent implements HttpAgent {
                         ex);
                 throw ex;
             }
-            
+        
             if (serverListMgr.getIterator().hasNext()) {
                 currentServerAddr = serverListMgr.getIterator().next();
             } else {
@@ -102,9 +102,9 @@ public class ServerHttpAgent implements HttpAgent {
                 }
                 serverListMgr.refreshCurrentServerAddr();
             }
-            
-        } while (System.currentTimeMillis() <= endTime);
         
+        } while (System.currentTimeMillis() <= endTime);
+    
         LOGGER.error("no available server");
         throw new ConnectException("no available server");
     }
