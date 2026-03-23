@@ -220,7 +220,7 @@ public abstract class RpcClient implements Closeable {
             for (String serverAddress : serverListFactory.getServerList()) {
                 if (resolveServerInfo(serverAddress).getAddress().equalsIgnoreCase(serverInfo.getAddress())) {
                     found = true;
-                    break;
+                    continue;
                 }
             }
             if (!found) {
@@ -229,7 +229,7 @@ public abstract class RpcClient implements Closeable {
                         serverInfo.getAddress());
                 switchServerAsync();
             }
-            
+        
         }
     }
     
