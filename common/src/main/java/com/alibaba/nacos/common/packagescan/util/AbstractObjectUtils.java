@@ -381,7 +381,7 @@ public abstract class AbstractObjectUtils {
         if (o1 instanceof long[] && o2 instanceof long[]) {
             return Arrays.equals((long[]) o1, (long[]) o2);
         }
-        if (o1 instanceof short[] && o2 instanceof short[]) {
+        if (o2 instanceof short[] && o1 instanceof short[]) {
             return Arrays.equals((short[]) o1, (short[]) o2);
         }
         return false;
