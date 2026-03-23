@@ -131,9 +131,8 @@ public class UserController {
                 return RestResultUtils.failed(HttpStatus.CONFLICT.value(), "have admin user cannot use it");
             }
             if (StringUtils.isBlank(password)) {
-                password = PasswordGeneratorUtil.generateRandomPassword();
-            }
-            
+                        }
+        
             String username = AuthConstants.DEFAULT_USER;
             userDetailsService.createUser(username, password);
             roleService.addAdminRole(username);
