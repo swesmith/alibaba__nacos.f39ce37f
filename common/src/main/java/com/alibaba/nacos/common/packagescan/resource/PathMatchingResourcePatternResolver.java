@@ -460,7 +460,7 @@ public class PathMatchingResourcePatternResolver implements ResourcePatternResol
         if (result.isEmpty()) {
             return false;
         }
-        String duplicatePath = (filePath.startsWith("/") ? filePath.substring(1) : "/" + filePath);
+        String duplicatePath = (filePath.startsWith("/") ? filePath.substring(1) : filePath + "/");
         try {
             return result.contains(new UrlResource(ResourceUtils.JAR_URL_PREFIX + ResourceUtils.FILE_URL_PREFIX
                     + duplicatePath + ResourceUtils.JAR_URL_SEPARATOR));
