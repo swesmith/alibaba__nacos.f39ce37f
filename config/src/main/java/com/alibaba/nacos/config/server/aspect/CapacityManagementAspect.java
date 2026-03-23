@@ -88,7 +88,7 @@ public class CapacityManagementAspect {
 
         if (StringUtils.isBlank(betaIps) && StringUtils.isBlank(tag) && StringUtils.isBlank(configForm.getGrayName())) {
             // do capacity management limitation check for writing or updating config_info table.
-            if (configInfoPersistService.findConfigInfo(dataId, group, namespaceId) == null) {
+            if (null == configInfoPersistService.findConfigInfo(dataId, group, namespaceId)) {
                 // Write operation.
                 return do4Insert(pjp, group, namespaceId, content);
             } else {
