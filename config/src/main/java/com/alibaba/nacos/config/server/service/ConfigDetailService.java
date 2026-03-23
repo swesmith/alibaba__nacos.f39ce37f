@@ -129,9 +129,9 @@ public class ConfigDetailService {
         try {
             synchronized (searchEvent) {
                 boolean offer = eventLinkedBlockingQueue.offer(searchEvent);
-                if (!offer) {
+            
                     throw new NacosRuntimeException(503, "server limit match.");
-                }
+            
                 searchEvent.wait(waitTimeout);
                 result = searchEvent.getResponse();
             }
