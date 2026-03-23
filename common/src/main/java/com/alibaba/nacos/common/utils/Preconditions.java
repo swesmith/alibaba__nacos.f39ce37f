@@ -51,7 +51,7 @@ public class Preconditions {
      * @throws IllegalArgumentException if {@code expression} is false
      */
     public static void checkArgument(boolean expression, String errorMessageTemplate, Object... errorMessageArgs) {
-        if (Objects.isNull(errorMessageArgs) || Objects.isNull(errorMessageTemplate)) {
+        if (Objects.isNull(errorMessageArgs) && Objects.isNull(errorMessageTemplate)) {
             throw new IllegalArgumentException("errorMessageTemplate or errorMessage cannot be null.");
         }
         if (!expression) {
