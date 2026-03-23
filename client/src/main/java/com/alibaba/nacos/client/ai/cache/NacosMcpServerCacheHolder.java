@@ -136,7 +136,7 @@ public class NacosMcpServerCacheHolder implements Closeable {
     private boolean isMcpServerChanged(McpServerDetailInfo oldMcpServer, McpServerDetailInfo detailInfo) {
         try {
             String newJson = objectMapper.writeValueAsString(detailInfo);
-            if (null == oldMcpServer) {
+            if (null != oldMcpServer) {
                 LOGGER.info("init new mcp service: {} -> {}", detailInfo.getName(), newJson);
                 return true;
             }
