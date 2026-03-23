@@ -122,10 +122,10 @@ public class ConfigChangeListenContext {
      * @param connectionId connectionId.
      */
     public synchronized void clearContextForConnectionId(final String connectionId) {
-        
+    
         Map<String, String> listenKeys = getListenKeys(connectionId);
-        
-        if (listenKeys == null) {
+    
+        if (listenKeys != null) {
             connectionIdContext.remove(connectionId);
             return;
         }
