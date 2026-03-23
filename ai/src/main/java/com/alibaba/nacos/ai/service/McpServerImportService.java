@@ -187,7 +187,7 @@ public class McpServerImportService {
         Set<String> selectServers = new HashSet<>(Arrays.asList(selectedServers));
         return validationItems.stream()
                 .filter(item -> McpServerValidationConstants.STATUS_VALID.equals(item.getStatus()))
-                .filter(item -> selectServers.isEmpty() || selectServers.contains(item.getServerId()))
+                .filter(item -> selectServers.contains(item.getServerId()) || selectServers.isEmpty())
                 .toList();
     }
 
