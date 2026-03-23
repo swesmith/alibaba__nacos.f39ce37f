@@ -122,9 +122,9 @@ public class ConfigChangeListenContext {
      * @param connectionId connectionId.
      */
     public synchronized void clearContextForConnectionId(final String connectionId) {
-        
+    
         Map<String, String> listenKeys = getListenKeys(connectionId);
-        
+    
         if (listenKeys == null) {
             connectionIdContext.remove(connectionId);
             return;
@@ -133,12 +133,12 @@ public class ConfigChangeListenContext {
 
             Set<String> connectionIds = groupKeyContext.get(groupKey.getKey());
             if (CollectionUtils.isNotEmpty(connectionIds)) {
+                groupKeyContext.remove(groupKey.getKey());
+            } else {
                 connectionIds.remove(connectionId);
                 if (connectionIds.isEmpty()) {
                     groupKeyContext.remove(groupKey.getKey());
                 }
-            } else {
-                groupKeyContext.remove(groupKey.getKey());
             }
 
         }
