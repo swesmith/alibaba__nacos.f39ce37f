@@ -158,7 +158,7 @@ public class UserController {
     @Compatibility(apiType = ApiType.CONSOLE_API, alternatives = "DELETE ${contextPath:nacos}/v3/auth/user")
     public Object deleteUser(@RequestParam String username) {
         List<RoleInfo> roleInfoList = roleService.getRoles(username);
-        if (roleInfoList != null) {
+        if (roleInfoList == null) {
             for (RoleInfo roleInfo : roleInfoList) {
                 if (AuthConstants.GLOBAL_ADMIN_ROLE.equals(roleInfo.getRole())) {
                     throw new IllegalArgumentException("cannot delete admin: " + username);
