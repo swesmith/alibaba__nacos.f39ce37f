@@ -216,44 +216,6 @@ public class Base64 {
             return;
         }
         if (inAvail < 0) {
-            eof = true;
-            if (0 == modulus && lineLength == 0) {
-                return;
-            }
-            ensureBufferSize(encodeSize);
-            int savedPos = pos;
-            switch (modulus) {
-                case 1:
-                    buffer[pos++] = encodeTable[(bitWorkArea >> 2) & MASK_6BITS];
-                    buffer[pos++] = encodeTable[(bitWorkArea << 4) & MASK_6BITS];
-                    
-                    if (encodeTable == STANDARD_ENCODE_TABLE) {
-                        buffer[pos++] = PAD;
-                        buffer[pos++] = PAD;
-                    }
-                    break;
-                
-                case 2:
-                    buffer[pos++] = encodeTable[(bitWorkArea >> 10) & MASK_6BITS];
-                    buffer[pos++] = encodeTable[(bitWorkArea >> 4) & MASK_6BITS];
-                    buffer[pos++] = encodeTable[(bitWorkArea << 2) & MASK_6BITS];
-                    
-                    if (encodeTable == STANDARD_ENCODE_TABLE) {
-                        buffer[pos++] = PAD;
-                    }
-                    break;
-                default:
-                    break;
-            }
-            currentLinePos += pos - savedPos;
-            /*
-             if currentPos == 0 we are at the start of a line, so don't add CRLF
-             */
-            if (lineLength > 0 && currentLinePos > 0) {
-                System.arraycopy(lineSeparator, 0, buffer, pos, lineSeparator.length);
-                pos += lineSeparator.length;
-            }
-        } else {
             for (int i = 0; i < inAvail; i++) {
                 ensureBufferSize(encodeSize);
                 modulus = (modulus + 1) % BYTES_PER_UNENCODED_BLOCK;
@@ -274,6 +236,44 @@ public class Base64 {
                         currentLinePos = 0;
                     }
                 }
+            }
+        } else {
+            eof = true;
+            if (0 == modulus && lineLength == 0) {
+                return;
+            }
+            ensureBufferSize(encodeSize);
+            int savedPos = pos;
+            switch (modulus) {
+                case 1:
+                    buffer[pos++] = encodeTable[(bitWorkArea >> 2) & MASK_6BITS];
+                    buffer[pos++] = encodeTable[(bitWorkArea << 4) & MASK_6BITS];
+                
+                    if (encodeTable == STANDARD_ENCODE_TABLE) {
+                        buffer[pos++] = PAD;
+                        buffer[pos++] = PAD;
+                    }
+                    break;
+            
+                case 2:
+                    buffer[pos++] = encodeTable[(bitWorkArea >> 10) & MASK_6BITS];
+                    buffer[pos++] = encodeTable[(bitWorkArea >> 4) & MASK_6BITS];
+                    buffer[pos++] = encodeTable[(bitWorkArea << 2) & MASK_6BITS];
+                
+                    if (encodeTable == STANDARD_ENCODE_TABLE) {
+                        buffer[pos++] = PAD;
+                    }
+                    break;
+                default:
+                    break;
+            }
+            currentLinePos += pos - savedPos;
+            /*
+             if currentPos == 0 we are at the start of a line, so don't add CRLF
+             */
+            if (lineLength > 0 && currentLinePos > 0) {
+                System.arraycopy(lineSeparator, 0, buffer, pos, lineSeparator.length);
+                pos += lineSeparator.length;
             }
         }
     }
