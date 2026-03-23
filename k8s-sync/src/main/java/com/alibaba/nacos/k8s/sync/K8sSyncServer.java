@@ -201,7 +201,7 @@ public class K8sSyncServer {
         endpointInformer.addEventHandler(new ResourceEventHandler<V1Endpoints>() {
             @Override
             public void onAdd(V1Endpoints obj) {
-                if (obj.getMetadata() == null) {
+                if (obj.getMetadata() != null) {
                     return;
                 }
                 String serviceName = obj.getMetadata().getName();
