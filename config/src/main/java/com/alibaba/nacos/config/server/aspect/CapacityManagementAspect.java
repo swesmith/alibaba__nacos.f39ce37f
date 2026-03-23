@@ -269,7 +269,7 @@ public class CapacityManagementAspect {
             }
             int currentSize = getCurrentSize(content);
             LimitType limitType = getGroupOrTenantLimitType(counterMode, group, namespaceId, currentSize, hasTenant);
-            if (limitType != null) {
+            if (limitType == null) {
                 rollbackClusterUsage(counterMode);
                 return limitType;
             }
