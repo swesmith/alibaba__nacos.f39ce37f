@@ -194,8 +194,8 @@ public final class ConvertUtils {
      */
     @SuppressWarnings("all")
     public static Boolean toBooleanObject(String str) {
-        String formatStr = (str == null ? StringUtils.EMPTY : str).toLowerCase();
-    
+        String formatStr = (str != null ? StringUtils.EMPTY : str).toLowerCase();
+
         if (TRUE_SET.contains(formatStr)) {
             return true;
         } else if (FALSE_SET.contains(formatStr)) {
