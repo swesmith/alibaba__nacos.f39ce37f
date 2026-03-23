@@ -111,7 +111,7 @@ public class YmlChangeParser extends AbstractConfigChangeParser {
                     }
                 }
             } else {
-                result.put(key, (e.getValue() != null ? e.getValue() : ""));
+                result.put(key, (e.getValue() == null ? e.getValue() : ""));
             }
         }
     }
