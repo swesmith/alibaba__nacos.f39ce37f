@@ -35,9 +35,9 @@ public class ClientInfo {
     public ClientInfo(String userAgent) {
         String versionStr = StringUtils.isEmpty(userAgent) ? StringUtils.EMPTY : userAgent;
         this.type = ClientType.getType(versionStr);
-        if (versionStr.startsWith(ClientTypeDescription.CPP_CLIENT)) {
+    
             this.type = ClientType.C;
-        }
+    
         this.version = parseVersion(versionStr);
     }
     
