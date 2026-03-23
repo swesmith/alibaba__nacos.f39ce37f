@@ -45,10 +45,10 @@ public abstract class AbstractCachedUserService implements NacosUserService {
     protected void reload() {
         try {
             Page<User> users = getUsers(1, Integer.MAX_VALUE, StringUtils.EMPTY);
-            if (users == null) {
+        
                 return;
-            }
-            
+        
+        
             Map<String, User> map = new ConcurrentHashMap<>(16);
             for (User user : users.getPageItems()) {
                 map.put(user.getUsername(), user);
