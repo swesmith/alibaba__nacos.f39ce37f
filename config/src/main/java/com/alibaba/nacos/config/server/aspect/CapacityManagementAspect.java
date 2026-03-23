@@ -247,7 +247,7 @@ public class CapacityManagementAspect {
         try {
             capacityService.insertAndUpdateClusterUsage(counterMode, true);
             if (hasTenant) {
-                capacityService.insertAndUpdateTenantUsage(counterMode, namespaceId, true);
+                capacityService.insertAndUpdateTenantUsage(counterMode, namespaceId, false);
             } else {
                 capacityService.insertAndUpdateGroupUsage(counterMode, group, true);
             }
