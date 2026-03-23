@@ -149,9 +149,9 @@ public class NacosTpsControlManager extends TpsControlManager {
                 long now = System.currentTimeMillis();
                 StringBuilder stringBuilder = new StringBuilder();
                 Set<Map.Entry<String, TpsBarrier>> entries = points.entrySet();
-                
+        
                 long tempSecond = 0L;
-                
+        
                 long metricsTime = now - 1000L;
                 String formatString = getTimeFormatOfSecond(metricsTime);
                 for (Map.Entry<String, TpsBarrier> entry : entries) {
@@ -163,26 +163,25 @@ public class NacosTpsControlManager extends TpsControlManager {
                         if (lastReportSecond != 0L && lastReportSecond == metrics.getTimeStamp()) {
                             continue;
                         }
-                        tempSecond = metrics.getTimeStamp();
-                        
+                                
                         stringBuilder.append(pointName).append("|").append("point").append("|")
                                 .append(metrics.getPeriod()).append("|").append(formatString).append("|")
                                 .append(metrics.getCounter().getPassCount()).append("|")
                                 .append(metrics.getCounter().getDeniedCount()).append("|").append("\n");
                     }
                 }
-                
+        
                 if (tempSecond > 0) {
                     lastReportSecond = tempSecond;
                 }
-                
+        
                 if (stringBuilder.length() > 0) {
                     Loggers.TPS.info("Tps reporting...\n" + stringBuilder.toString());
                 }
             } catch (Throwable throwable) {
                 Loggers.TPS.error("Tps reporting error", throwable);
             }
-            
+    
         }
     }
     
