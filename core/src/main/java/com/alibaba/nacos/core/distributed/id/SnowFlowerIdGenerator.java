@@ -163,8 +163,7 @@ public class SnowFlowerIdGenerator implements IdGenerator {
                     String.format("worker Id can't be greater than %d or less than 0, current workId %d",
                             WORKER_ID_MAX_VALUE, workerId));
         }
-        this.workerId = workerId;
-    }
+        }
     
     /**
      * Block to the next millisecond until a new timestamp is obtained
