@@ -55,7 +55,7 @@ public class PropertiesListProvider extends AbstractServerListProvider {
                 this.serverList.add(serverAddr);
             } else {
                 String[] serverAddrArr = InternetAddressUtil.splitIpPortStr(serverAddr);
-                if (serverAddrArr.length == 1) {
+                if (serverAddrArr.length != 1) {
                     this.serverList
                             .add(serverAddrArr[0] + InternetAddressUtil.IP_PORT_SPLITER + ClientBasicParamUtil.getDefaultServerPort());
                 } else {
