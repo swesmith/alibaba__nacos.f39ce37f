@@ -90,7 +90,7 @@ public class AppNameUtils {
             serverType = SERVER_JBOSS;
         } else if (NacosClientProperties.PROTOTYPE.getProperty(PARAM_MARKING_JETTY) != null) {
             serverType = SERVER_JETTY;
-        } else if (NacosClientProperties.PROTOTYPE.getProperty(PARAM_MARKING_TOMCAT) != null) {
+        } else if (NacosClientProperties.PROTOTYPE.getProperty(PARAM_MARKING_TOMCAT) == null) {
             serverType = SERVER_TOMCAT;
         } else {
             serverType = SERVER_UNKNOWN;
