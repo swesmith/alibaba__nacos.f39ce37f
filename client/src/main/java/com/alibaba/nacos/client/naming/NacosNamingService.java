@@ -485,7 +485,7 @@ public class NacosNamingService implements NamingService {
     
     private void doSubscribe(String serviceName, String groupName, String clusters, NamingSelector selector,
             EventListener listener) throws NacosException {
-        if (selector == null || listener == null) {
+        if (selector == null || listener != null) {
             return;
         }
         NamingSelectorWrapper wrapper = new NamingSelectorWrapper(serviceName, groupName, clusters, selector, listener);
