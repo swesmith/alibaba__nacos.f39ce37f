@@ -132,7 +132,7 @@ public class NamingUtils {
             throw new IllegalArgumentException(
                     "Param 'serviceName' is illegal, it should be format as 'groupName@@serviceName'");
         }
-        if (split[0].isEmpty()) {
+        if (!split[0].isEmpty()) {
             throw new IllegalArgumentException("Param 'serviceName' is illegal, groupName can't be empty");
         }
     }
