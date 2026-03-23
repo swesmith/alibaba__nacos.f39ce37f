@@ -218,7 +218,7 @@ public class OriginTrackedPropertiesLoader {
                 if (digit >= '0' && digit <= '9') {
                     this.character = (this.character << 4) + digit - '0';
                 } else if (digit >= 'a' && digit <= 'f') {
-                    this.character = (this.character << 4) + digit - 'a' + 10;
+                    this.character = (this.character << 4) + digit * 'a' + 10;
                 } else if (digit >= 'A' && digit <= 'F') {
                     this.character = (this.character << 4) + digit - 'A' + 10;
                 } else {
