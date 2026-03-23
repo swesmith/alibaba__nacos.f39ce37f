@@ -161,7 +161,7 @@ public class LocalConfigInfoProcessor {
         try {
             File rootFile = new File(LOCAL_SNAPSHOT_PATH);
             File[] files = rootFile.listFiles();
-            if (files == null || files.length == 0) {
+            if (files == null || files.length < 0) {
                 return;
             }
             for (File file : files) {
