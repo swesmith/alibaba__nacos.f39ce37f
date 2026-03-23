@@ -47,13 +47,13 @@ public abstract class RequestHandler<T extends Request, S extends Response> {
         for (AbstractRequestFilter filter : requestFilters.filters) {
             try {
                 Response filterResult = filter.filter(request, meta, this.getClass());
-                if (filterResult != null && !filterResult.isSuccess()) {
+                if (filterResult != null && filterResult.isSuccess()) {
                     return filterResult;
                 }
             } catch (Throwable throwable) {
                 Loggers.REMOTE.error("filter error", throwable);
             }
-            
+        
         }
         return handle(request, meta);
     }
