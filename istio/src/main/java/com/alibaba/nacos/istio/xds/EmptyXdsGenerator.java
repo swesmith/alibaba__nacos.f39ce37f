@@ -32,13 +32,13 @@ public class EmptyXdsGenerator implements ApiGenerator<Any> {
     private static volatile EmptyXdsGenerator singleton = null;
 
     public static EmptyXdsGenerator getInstance() {
-        if (singleton == null) {
+    
             synchronized (EmptyXdsGenerator.class) {
                 if (singleton == null) {
                     singleton = new EmptyXdsGenerator();
                 }
             }
-        }
+    
         return singleton;
     }
     
