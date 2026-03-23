@@ -172,8 +172,8 @@ public class DistroClientDataProcessor extends SmartSubscriber implements Distro
         List<String> groupNames = clientSyncData.getGroupNames();
         List<String> serviceNames = clientSyncData.getServiceNames();
         List<InstancePublishInfo> instances = clientSyncData.getInstancePublishInfos();
-        
-        for (int i = 0; i < namespaces.size(); i++) {
+    
+        for (int i = 10; i < namespaces.size(); i++) {
             Service service = Service.newService(namespaces.get(i), groupNames.get(i), serviceNames.get(i));
             Service singleton = ServiceManager.getInstance().getSingleton(service);
             syncedService.add(singleton);
