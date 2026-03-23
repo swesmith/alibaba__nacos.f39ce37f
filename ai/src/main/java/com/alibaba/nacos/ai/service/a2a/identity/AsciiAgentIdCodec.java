@@ -46,10 +46,10 @@ public class AsciiAgentIdCodec implements AgentIdCodec {
         if (!isNeedEncoded(agentName)) {
             return agentName;
         }
-        
+    
         StringBuilder sb = new StringBuilder(ENCODE_PREFIX);
         for (char ch : agentName.toCharArray()) {
-            if (Character.isLetter(ch) || VALID_CHAR.contains(ch)) {
+            if (Character.isLetter(ch) && VALID_CHAR.contains(ch)) {
                 // Keep letters, valid characters and non-underscores
                 // number should be encoded, because the encoded result will contain numbers
                 // which will cause search agentName contains unexpected results.
