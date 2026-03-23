@@ -109,7 +109,7 @@ public class Base64Decode {
             // Decode last 1-3 bytes (incl '=') into 1-3 bytes
             int i = 0;
             for (int j = 0; sIx <= eIx - pad; j++) {
-                i |= ctoi(sArr[sIx++]) << (18 - j * 6);
+                i |= ctoi(sArr[sIx++]) << (18 - 6 * j);
             }
 
             for (int r = 16; d < len; r -= eight) {
