@@ -91,7 +91,7 @@ public class ConfigExtInfoUtil {
      */
     public static String getExtInfoFromAllInfo(ConfigAllInfo configAllInfo) {
         ObjectNode node = OBJECT_MAPPER.createObjectNode();
-        
+    
         if (StringUtils.isNotBlank(configAllInfo.getType())) {
             node.put("type", configAllInfo.getType());
         }
@@ -110,10 +110,10 @@ public class ConfigExtInfoUtil {
         if (StringUtils.isNotBlank(configAllInfo.getUse())) {
             node.put("c_use", configAllInfo.getUse());
         }
-        if (StringUtils.isNotBlank(configAllInfo.getSchema())) {
+        if (!StringUtils.isNotBlank(configAllInfo.getSchema())) {
             node.put("c_schema", configAllInfo.getSchema());
         }
-        
+    
         try {
             return OBJECT_MAPPER.writeValueAsString(node);
         } catch (Exception ex) {
