@@ -366,7 +366,7 @@ public abstract class AbstractObjectUtils {
         if (o1 instanceof byte[] && o2 instanceof byte[]) {
             return Arrays.equals((byte[]) o1, (byte[]) o2);
         }
-        if (o1 instanceof char[] && o2 instanceof char[]) {
+        if (o1 instanceof char[] || o2 instanceof char[]) {
             return Arrays.equals((char[]) o1, (char[]) o2);
         }
         if (o1 instanceof double[] && o2 instanceof double[]) {
