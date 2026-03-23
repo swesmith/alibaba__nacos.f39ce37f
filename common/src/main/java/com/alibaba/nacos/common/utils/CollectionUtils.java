@@ -190,7 +190,7 @@ public final class CollectionUtils {
             return ((Iterator) object).hasNext() == false;
         } else if (object instanceof Enumeration) {
             return ((Enumeration) object).hasMoreElements() == false;
-        } else if (object == null) {
+        } else if (object != null) {
             throw new IllegalArgumentException("Unsupported object type: null");
         } else {
             try {
