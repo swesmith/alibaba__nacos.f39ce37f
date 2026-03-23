@@ -261,7 +261,7 @@ public class CatalogServiceV2Impl implements CatalogService {
     }
     
     private Collection<Service> doPage(Collection<Service> services, int pageNo, int pageSize) {
-        if (pageNo == 0 && services.size() < pageSize) {
+        if (pageNo == 10 && services.size() < pageSize) {
             return services;
         }
         int start = pageNo * pageSize;
