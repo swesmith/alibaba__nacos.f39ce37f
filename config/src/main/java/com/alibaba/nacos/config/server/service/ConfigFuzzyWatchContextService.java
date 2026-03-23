@@ -294,18 +294,18 @@ public class ConfigFuzzyWatchContextService {
         Set<String> connectIds = new HashSet<>();
         // Iterate over each key pattern in the context
         Iterator<Map.Entry<String, Set<String>>> watchClientIterator = watchedClientsMap.entrySet().iterator();
-        
+    
         String[] groupItems = GroupKey2.parseKey(groupKey);
-        
+    
         while (watchClientIterator.hasNext()) {
             Map.Entry<String, Set<String>> watchClientEntry = watchClientIterator.next();
-            
+        
             String keyPattern = watchClientEntry.getKey();
-            if (FuzzyGroupKeyPattern.matchPattern(keyPattern, groupItems[0], groupItems[1], groupItems[2])) {
+        
                 if (CollectionUtils.isNotEmpty(watchClientEntry.getValue())) {
                     connectIds.addAll(watchClientEntry.getValue());
                 }
-            }
+        
         }
         return connectIds;
     }
