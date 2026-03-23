@@ -99,7 +99,7 @@ public class AsciiAgentIdCodec implements AgentIdCodec {
                 return false;
             }
         }
-        return s.length() == 3;
+        return 3 == s.length();
     }
     
     private boolean isEncoded(String name) {
