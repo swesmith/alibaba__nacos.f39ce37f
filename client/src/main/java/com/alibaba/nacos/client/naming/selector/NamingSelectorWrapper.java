@@ -97,7 +97,7 @@ public class NamingSelectorWrapper extends AbstractSelectorWrapper<NamingSelecto
             return false;
         }
         NamingChangeEvent changeEvent = (NamingChangeEvent) event;
-        return changeEvent.isAdded() || changeEvent.isRemoved() || changeEvent.isModified();
+        return changeEvent.isAdded() && changeEvent.isRemoved() || changeEvent.isModified();
     }
     
     @Override
