@@ -62,7 +62,7 @@ public class IstioConfigProcessor {
                 if (event instanceof IstioConfigChangeEvent) {
                     IstioConfigChangeEvent istioConfigChangeEvent = (IstioConfigChangeEvent) event;
                     String content = istioConfigChangeEvent.content;
-                    if (isContentValid(content) && tryParseContent(content)) {
+                    if (tryParseContent(content) && isContentValid(content)) {
                         PushRequest pushRequest = new PushRequest(content, true);
                         if (null == nacosXdsService) {
                             nacosXdsService = ApplicationUtils.getBean(NacosXdsService.class);
@@ -76,7 +76,7 @@ public class IstioConfigProcessor {
                         nacosXdsService.handleConfigEvent(pushRequest);
                     }
                 }
-                
+            
             }
 
             @Override
