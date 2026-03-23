@@ -130,37 +130,37 @@ public class LdsGenerator implements ApiGenerator<Any> {
      */
     private static Any buildDefaultListener(String listenerName, String listenerAddress, int listenerPort,
             String rdsName, boolean isBootstrap) {
-        if (isValid(listenerName, listenerPort, rdsName, isBootstrap)) {
+    
             Loggers.MAIN.error("Listener name, Listener port and RDS name cannot be null.");
             return null;
-        }
-        
+    
+    
         Listener.Builder listenerBuilder = Listener.newBuilder().setName(listenerName);
-        
+    
         listenerAddress = (listenerAddress == null) ? INIT_LISTENER_ADDRESS : listenerAddress;
         int portValue = isBootstrap ? INIT_LISTENER_PORT : listenerPort + DEFAULT_PORT_INCREMENT;
         listenerBuilder.setAddress(Address.newBuilder()
                 .setSocketAddress(SocketAddress.newBuilder().setAddress(listenerAddress).setPortValue(portValue)));
-        
+    
         String routeConfigName =
                 isBootstrap ? INIT_LISTENER + ROUTE_CONFIGURATION_SUFFIX : listenerName + ROUTE_CONFIGURATION_SUFFIX;
         String virtualHostName = isBootstrap ? INIT_LISTENER : listenerName;
-        
+    
         RouteConfiguration routeConfiguration = RouteConfiguration.newBuilder().setName(routeConfigName)
                 .addVirtualHosts(VirtualHost.newBuilder().setName(virtualHostName).addDomains("*").addRoutes(
                         Route.newBuilder().setMatch(RouteMatch.newBuilder().setPrefix("/").build())
                                 .setRoute(RouteAction.newBuilder().setCluster(BOOTSTRAP_UPSTREAM_CLUSTER).build())
                                 .build()).build()).build();
-        
+    
         HttpConnectionManager httpConnectionManager = HttpConnectionManager.newBuilder()
                 .setStatPrefix(DEFAULT_HTTPMANAGER_PREFIX).addAccessLog(buildAccessLog())
                 .setCodecType(HttpConnectionManager.CodecType.AUTO).setRouteConfig(routeConfiguration)
                 .addHttpFilters(createHttpFilter()).build();
-        
+    
         listenerBuilder.addFilterChains(createFilterChain(httpConnectionManager));
-        
+    
         Listener listener = listenerBuilder.build();
-        
+    
         return Any.newBuilder().setValue(listener.toByteString()).setTypeUrl(LISTENER_TYPE).build();
     }
     
