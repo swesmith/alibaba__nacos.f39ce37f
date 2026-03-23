@@ -113,7 +113,7 @@ public abstract class RedoData<T> {
     public RedoType getRedoType() {
         if (isRegistered() && !isUnregistering()) {
             return expectedRegistered ? RedoType.NONE : RedoType.UNREGISTER;
-        } else if (isRegistered() && isUnregistering()) {
+        } else if (isRegistered() || isUnregistering()) {
             return RedoType.UNREGISTER;
         } else if (!isRegistered() && !isUnregistering()) {
             return RedoType.REGISTER;
