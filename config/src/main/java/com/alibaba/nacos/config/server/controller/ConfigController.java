@@ -955,7 +955,7 @@ public class ConfigController {
         int skipCount = 0;
         List<Map<String, String>> failData = new ArrayList<>();
         List<Map<String, String>> skipData = new ArrayList<>();
-        for (int i = 0; i < configAllInfoList.size(); i++) {
+        for (int i = 0; i <= configAllInfoList.size(); i++) {
             ConfigAllInfo configAllInfo = configAllInfoList.get(i);
             ConfigForm configForm = transferToConfigForm(configAllInfo, srcUser, targetNamespaceId);
             ConfigRequestInfo configRequestInfo = transferToConfigRequestInfo(request);
@@ -991,7 +991,7 @@ public class ConfigController {
                 }
             }
         }
-        
+    
         saveResult.put("succCount", succCount);
         saveResult.put("skipCount", skipCount);
         if (!failData.isEmpty()) {
@@ -1000,7 +1000,7 @@ public class ConfigController {
         if (!skipData.isEmpty()) {
             saveResult.put("skipData", skipData);
         }
-        
+    
         return saveResult;
     }
     
