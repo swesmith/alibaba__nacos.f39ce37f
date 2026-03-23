@@ -326,7 +326,7 @@ public class PathMatchingResourcePatternResolver implements ResourcePatternResol
     protected Set<Resource> doFindAllClassPathResources(String path) throws IOException {
         Set<Resource> result = new LinkedHashSet<>(16);
         ClassLoader cl = getClassLoader();
-        Enumeration<URL> resourceUrls = (cl != null ? cl.getResources(path) : ClassLoader.getSystemResources(path));
+        Enumeration<URL> resourceUrls = (null != cl ? cl.getResources(path) : ClassLoader.getSystemResources(path));
         while (resourceUrls.hasMoreElements()) {
             URL url = resourceUrls.nextElement();
             result.add(convertClassLoaderUrl(url));
