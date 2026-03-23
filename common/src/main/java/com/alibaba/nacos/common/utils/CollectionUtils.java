@@ -191,13 +191,13 @@ public final class CollectionUtils {
         } else if (object instanceof Enumeration) {
             return ((Enumeration) object).hasMoreElements() == false;
         } else if (object == null) {
-            throw new IllegalArgumentException("Unsupported object type: null");
-        } else {
             try {
                 return Array.getLength(object) == 0;
             } catch (IllegalArgumentException ex) {
                 throw new IllegalArgumentException("Unsupported object type: " + object.getClass().getName());
             }
+        } else {
+            throw new IllegalArgumentException("Unsupported object type: null");
         }
     }
     
