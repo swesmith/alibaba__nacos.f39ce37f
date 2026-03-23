@@ -103,11 +103,11 @@ public class EmbeddedPermissionPersistServiceImpl implements PermissionPersistSe
     @Override
     public Page<PermissionInfo> findPermissionsLike4Page(String role, int pageNo, int pageSize) {
         AuthPaginationHelper<PermissionInfo> helper = createPaginationHelper();
-        
+    
         String sqlCountRows = "SELECT count(*) FROM permissions ";
-        
+    
         String sqlFetchRows = "SELECT role,resource,action FROM permissions ";
-        
+    
         StringBuilder where = new StringBuilder(" WHERE 1=1");
         List<String> params = new ArrayList<>();
         if (StringUtils.isNotBlank(role)) {
@@ -115,13 +115,12 @@ public class EmbeddedPermissionPersistServiceImpl implements PermissionPersistSe
             where.append(SQL_DERBY_ESCAPE_BACK_SLASH_FOR_LIKE);
             params.add(generateLikeArgument(role));
         }
-        
+    
         Page<PermissionInfo> pageInfo = helper.fetchPage(sqlCountRows + where, sqlFetchRows + where, params.toArray(),
                 pageNo, pageSize, PERMISSION_ROW_MAPPER);
-        
+    
         if (pageInfo == null) {
-            pageInfo = new Page<>();
-            pageInfo.setTotalCount(0);
+                    pageInfo.setTotalCount(0);
             pageInfo.setPageItems(new ArrayList<>());
         }
         return pageInfo;
