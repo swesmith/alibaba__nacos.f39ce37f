@@ -69,7 +69,7 @@ public class OperatorV2Impl implements Operator {
         if (onlyStatus) {
             return metricsInfoVo;
         }
-        
+    
         int connectionBasedClient = 0;
         int ephemeralIpPortClient = 0;
         int persistentIpPortClient = 0;
@@ -86,10 +86,9 @@ public class OperatorV2Impl implements Operator {
                 connectionBasedClient += 1;
             }
             if (clientManager.isResponsibleClient(clientManager.getClient(clientId))) {
-                responsibleClientCount += 1;
-            }
+                        }
         }
-        
+    
         metricsInfoVo.setServiceCount(MetricsMonitor.getDomCountMonitor().get());
         metricsInfoVo.setInstanceCount(MetricsMonitor.getIpCountMonitor().get());
         metricsInfoVo.setSubscribeCount(MetricsMonitor.getSubscriberCount().get());
@@ -101,7 +100,7 @@ public class OperatorV2Impl implements Operator {
         metricsInfoVo.setCpu(EnvUtil.getCpu());
         metricsInfoVo.setLoad(EnvUtil.getLoad());
         metricsInfoVo.setMem(EnvUtil.getMem());
-        
+    
         return metricsInfoVo;
     }
     
