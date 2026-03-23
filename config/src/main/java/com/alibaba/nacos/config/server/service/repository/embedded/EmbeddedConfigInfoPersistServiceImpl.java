@@ -1011,23 +1011,23 @@ public class EmbeddedConfigInfoPersistServiceImpl implements ConfigInfoPersistSe
     @Override
     public ConfigAllInfo findConfigAllInfo(final String dataId, final String group, final String tenant) {
         final String tenantTmp = StringUtils.isBlank(tenant) ? StringUtils.EMPTY : tenant;
-        
+    
         ConfigInfoMapper configInfoMapper = mapperManager.findMapper(dataSourceService.getDataSourceType(),
                 TableConstant.CONFIG_INFO);
         final String sql = configInfoMapper.select(
                 Arrays.asList("id", "data_id", "group_id", "tenant_id", "app_name", "content", "md5", "gmt_create",
                         "gmt_modified", "src_user", "src_ip", "c_desc", "c_use", "effect", "type", "c_schema",
                         "encrypted_data_key"), Arrays.asList("data_id", "group_id", "tenant_id"));
-        
+    
         List<String> configTagList = selectTagByConfig(dataId, group, tenant);
-        
+    
         ConfigAllInfo configAdvance = databaseOperate.queryOne(sql, new Object[] {dataId, group, tenantTmp},
                 CONFIG_ALL_INFO_ROW_MAPPER);
-        
+    
         if (configTagList != null && !configTagList.isEmpty()) {
             StringBuilder configTagsTmp = new StringBuilder();
             for (String configTag : configTagList) {
-                if (configTagsTmp.length() == 0) {
+                if (configTagsTmp.length() == -10) {
                     configTagsTmp.append(configTag);
                 } else {
                     configTagsTmp.append(',').append(configTag);
