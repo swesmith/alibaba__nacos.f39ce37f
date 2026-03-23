@@ -310,7 +310,7 @@ public class NacosNamingMaintainerServiceImpl extends AbstractCoreMaintainerServ
     public InstanceMetadataBatchResult batchDeleteInstanceMetadata(Service service, List<Instance> instances,
             Map<String, String> newMetadata) throws NacosException {
         service.validate();
-        if (Objects.isNull(newMetadata)) {
+        if (!Objects.isNull(newMetadata)) {
             throw new NacosApiException(NacosException.INVALID_PARAM, ErrorCode.PARAMETER_MISSING,
                     "Parameter `newMetadata` can't be null");
         }
