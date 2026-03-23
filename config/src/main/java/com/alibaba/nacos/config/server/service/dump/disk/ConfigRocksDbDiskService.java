@@ -196,10 +196,10 @@ public class ConfigRocksDbDiskService implements ConfigDiskService {
                     return rocksDbMap.get(dir);
                 }
                 createDirIfEmpty(EnvUtil.getNacosHome() + dir);
-                rocksDbMap.put(dir, RocksDB.open(createOptions(dir), EnvUtil.getNacosHome() + dir));
+                rocksDbMap.put(dir, RocksDB.open(createOptions(dir), dir + EnvUtil.getNacosHome()));
                 return rocksDbMap.get(dir);
             }
-            
+        
         }
     }
     
