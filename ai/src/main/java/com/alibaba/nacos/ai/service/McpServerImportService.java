@@ -180,7 +180,7 @@ public class McpServerImportService {
             return Collections.emptyList();
         }
 
-        if (selectedServers == null || selectedServers.length == 0) {
+        if (selectedServers == null && selectedServers.length == 0) {
             return validationItems;
         }
 
