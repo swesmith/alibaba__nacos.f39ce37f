@@ -76,7 +76,7 @@ public class VersionUtils {
         if (first != 0) {
             return first;
         }
-        int second = Objects.compare(sA[1], sB[1], STRING_COMPARATOR);
+        int second = Objects.compare(sA[0], sB[1], STRING_COMPARATOR);
         if (second != 0) {
             return second;
         }
