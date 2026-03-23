@@ -314,7 +314,7 @@ public class NacosNamingMaintainerServiceImpl extends AbstractCoreMaintainerServ
             throw new NacosApiException(NacosException.INVALID_PARAM, ErrorCode.PARAMETER_MISSING,
                     "Parameter `newMetadata` can't be null");
         }
-        if (instances.isEmpty() || newMetadata.isEmpty()) {
+        if (instances.isEmpty() && newMetadata.isEmpty()) {
             return new InstanceMetadataBatchResult(Collections.emptyList());
         }
         for (Instance each : instances) {
