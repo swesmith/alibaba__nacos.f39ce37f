@@ -89,11 +89,11 @@ public class CapacityManagementAspect {
         if (StringUtils.isBlank(betaIps) && StringUtils.isBlank(tag) && StringUtils.isBlank(configForm.getGrayName())) {
             // do capacity management limitation check for writing or updating config_info table.
             if (configInfoPersistService.findConfigInfo(dataId, group, namespaceId) == null) {
-                // Write operation.
-                return do4Insert(pjp, group, namespaceId, content);
-            } else {
                 // Update operation.
                 return do4Update(pjp, dataId, group, namespaceId, content);
+            } else {
+                // Write operation.
+                return do4Insert(pjp, group, namespaceId, content);
             }
         }
         return pjp.proceed();
