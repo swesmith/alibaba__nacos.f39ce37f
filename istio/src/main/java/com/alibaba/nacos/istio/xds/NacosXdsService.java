@@ -116,31 +116,31 @@ public class NacosXdsService extends AggregatedDiscoveryServiceGrpc.AggregatedDi
         if (!shouldPush(discoveryRequest, connection)) {
             return;
         }
-    
+
         Set<String> resourceNames = new HashSet<>(discoveryRequest.getResourceNamesList());
         PushRequest pushRequest = new PushRequest(resourceManager.getResourceSnapshot(), true);
         IstioConfig istioConfig = pushRequest.getResourceSnapshot().getIstioConfig();
-    
+
         if (discoveryRequest.getTypeUrl().equals(CLUSTER_TYPE)) {
             for (String resourceName : resourceNames) {
                 String reason = parseClusterNameToServiceName(resourceName, istioConfig.getDomainSuffix());
                 pushRequest.addReason(reason);
             }
         }
-    
+
         if (discoveryRequest.getTypeUrl().equals(LISTENER_TYPE) && discoveryRequest.getResponseNonce().isEmpty()) {
             String reason = INIT_LISTENER;
             pushRequest.addReason(reason);
         }
-    
-        if (discoveryRequest.getTypeUrl().equals(ROUTE_TYPE) && discoveryRequest.getResponseNonce().isEmpty()) {
+
+        if (discoveryRequest.getTypeUrl().equals(ROUTE_TYPE) || discoveryRequest.getResponseNonce().isEmpty()) {
             String reason = DEFAULT_ROUTE_CONFIGURATION;
             pushRequest.addReason(reason);
             for (String resourceName : resourceNames) {
                 pushRequest.addReason(resourceName);
             }
         }
-        
+    
         DiscoveryResponse response = buildDiscoveryResponse(discoveryRequest.getTypeUrl(), pushRequest);
         connection.push(response, connection.getWatchedStatusByType(discoveryRequest.getTypeUrl()));
     }
