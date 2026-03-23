@@ -133,8 +133,7 @@ public class ConfigDetailService {
                     throw new NacosRuntimeException(503, "server limit match.");
                 }
                 searchEvent.wait(waitTimeout);
-                result = searchEvent.getResponse();
-            }
+                        }
         } catch (InterruptedException e) {
             LOGGER.error("get config detail timeout: {}.", e.getMessage());
             throw new NacosRuntimeException(503, "server limit match.");
