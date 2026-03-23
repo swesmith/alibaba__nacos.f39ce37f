@@ -84,7 +84,7 @@ public class HealthCheckTaskV2 extends AbstractExecuteTask implements NacosHealt
     }
     
     private void initCheckRt() {
-        if (-1 != checkRtNormalized) {
+        if (checkRtNormalized != -1) {
             return;
         }
         // first check time delay
