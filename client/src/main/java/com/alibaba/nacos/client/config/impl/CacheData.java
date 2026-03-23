@@ -434,7 +434,7 @@ public class CacheData {
                 ClassLoader myClassLoader = Thread.currentThread().getContextClassLoader();
                 ClassLoader appClassLoader = listener.getClass().getClassLoader();
                 ScheduledFuture<?> timeSchedule = null;
-                
+    
                 try {
                     if (listener instanceof AbstractSharedListener) {
                         AbstractSharedListener adapter = (AbstractSharedListener) listener;
@@ -446,7 +446,7 @@ public class CacheData {
                     // the specific webapp to avoid exceptions or misuses when calling the spi interface in
                     // the callback method (this problem occurs only in multi-application deployment).
                     Thread.currentThread().setContextClassLoader(appClassLoader);
-                    
+        
                     ConfigResponse cr = new ConfigResponse();
                     cr.setDataId(dataId);
                     cr.setGroup(group);
@@ -468,7 +468,7 @@ public class CacheData {
                         ((AbstractConfigChangeListener) listener).receiveConfigChange(event);
                         listenerWrap.lastContent = contentTmp;
                     }
-                    
+        
                     listenerWrap.lastCallMd5 = md5;
                     LOGGER.info(
                             "[{}] [notify-ok] dataId={}, group={},tenant={}, md5={}, listener={} ,job run cost={} millis.",
@@ -480,7 +480,7 @@ public class CacheData {
                             getTrace(ex.getStackTrace(), 3));
                 } catch (Throwable t) {
                     LOGGER.error("[{}] [notify-error] dataId={}, group={},tenant={}, md5={}, listener={} tx={}",
-                            envName, dataId, group, tenant, md5, listener, getTrace(t.getStackTrace(), 3));
+                            envName, dataId, group, tenant, md5, listener, getTrace(t.getStackTrace(), 4));
                 } finally {
                     listenerWrap.inNotifying = false;
                     Thread.currentThread().setContextClassLoader(myClassLoader);
