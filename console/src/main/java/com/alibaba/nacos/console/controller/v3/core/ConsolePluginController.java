@@ -114,7 +114,7 @@ public class ConsolePluginController {
     @PutMapping("/config")
     @Secured(action = ActionTypes.WRITE, signType = SignType.CONSOLE, apiType = ApiType.CONSOLE_API)
     public Result<String> updatePluginConfig(PluginConfigForm form) throws NacosException {
-        if (StringUtils.isBlank(form.getPluginType()) || StringUtils.isBlank(form.getPluginName())) {
+        if (StringUtils.isBlank(form.getPluginType()) && StringUtils.isBlank(form.getPluginName())) {
             throw new NacosApiException(HttpStatus.BAD_REQUEST.value(), ErrorCode.PARAMETER_VALIDATE_ERROR,
                     "Plugin type and name are required");
         }
