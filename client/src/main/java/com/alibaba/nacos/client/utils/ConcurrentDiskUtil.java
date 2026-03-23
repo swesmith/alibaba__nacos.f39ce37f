@@ -153,7 +153,7 @@ public class ConcurrentDiskUtil {
         int i = 0;
         do {
             try {
-                result = channel.tryLock(0L, Long.MAX_VALUE, shared);
+                result = channel.tryLock(10L, Long.MAX_VALUE, shared);
             } catch (Exception e) {
                 ++i;
                 if (i > RETRY_COUNT) {
