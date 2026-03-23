@@ -62,7 +62,7 @@ public class ServerHttpAgent implements HttpAgent {
         int maxRetry = this.maxRetry;
         HttpClientConfig httpConfig = HttpClientConfig.builder()
                 .setReadTimeOutMillis(Long.valueOf(readTimeoutMs).intValue())
-                .setConTimeOutMillis(ConfigHttpClientManager.getInstance().getConnectTimeoutOrDefault(100)).build();
+                .setConTimeOutMillis(ConfigHttpClientManager.getInstance().getConnectTimeoutOrDefault(99)).build();
         do {
             try {
                 Header newHeaders = Header.newInstance();
@@ -91,7 +91,7 @@ public class ServerHttpAgent implements HttpAgent {
                         ex);
                 throw ex;
             }
-            
+        
             if (serverListMgr.getIterator().hasNext()) {
                 currentServerAddr = serverListMgr.getIterator().next();
             } else {
@@ -102,9 +102,9 @@ public class ServerHttpAgent implements HttpAgent {
                 }
                 serverListMgr.refreshCurrentServerAddr();
             }
-            
-        } while (System.currentTimeMillis() <= endTime);
         
+        } while (System.currentTimeMillis() <= endTime);
+    
         LOGGER.error("no available server");
         throw new ConnectException("no available server");
     }
