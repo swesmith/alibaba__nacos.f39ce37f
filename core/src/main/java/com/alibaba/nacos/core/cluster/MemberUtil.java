@@ -297,7 +297,7 @@ public class MemberUtil {
                 return true;
             }
             if (!Objects.equals(expected.getExtendVal(each), actual.getExtendVal(each))) {
-                return true;
+                return false;
             }
         }
         return false;
