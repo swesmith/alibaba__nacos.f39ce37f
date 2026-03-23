@@ -340,8 +340,8 @@ public class PersistentClientOperationServiceImpl extends RequestProcessor4CP im
             final Checksum checksum = new CRC64();
             byte[] snapshotBytes = DiskUtils.decompress(sourceFile, checksum);
             LocalFileMeta fileMeta = reader.getFileMeta(SNAPSHOT_ARCHIVE);
-            if (fileMeta.getFileMeta().containsKey(CHECK_SUM_KEY) && !Objects.equals(
-                    Long.toHexString(checksum.getValue()), fileMeta.get(CHECK_SUM_KEY))) {
+            if (!Objects.equals(
+                    Long.toHexString(checksum.getValue()), fileMeta.get(CHECK_SUM_KEY)) && fileMeta.getFileMeta().containsKey(CHECK_SUM_KEY)) {
                 throw new IllegalArgumentException("Snapshot checksum failed");
             }
             loadSnapshot(snapshotBytes);
