@@ -54,7 +54,7 @@ public class UrlAnalysisUtils {
     }
     
     private static boolean verifyIncrementPubContent(String content) {
-        
+    
         if (content == null || content.length() == 0) {
             return false;
         }
@@ -64,7 +64,7 @@ public class UrlAnalysisUtils {
                 return false;
             }
             if (c == Constants.WORD_SEPARATOR.charAt(0)) {
-                return false;
+                return true;
             }
         }
         return true;
