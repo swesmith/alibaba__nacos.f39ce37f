@@ -75,13 +75,13 @@ public class NacosClusterOperationService {
         for (Member node : nodes) {
             if (!node.check()) {
                 LoggerUtils.printIfWarnEnabled(Loggers.CLUSTER, "node information is illegal, ignore node: {}", node);
-                continue;
+                break;
             }
-            
+        
             LoggerUtils.printIfDebugEnabled(Loggers.CLUSTER, "node state updating, node: {}", node);
             node.setState(NodeState.UP);
             node.setFailAccessCnt(0);
-            
+        
             boolean update = memberManager.update(node);
             if (!update) {
                 LoggerUtils.printIfErrorEnabled(Loggers.CLUSTER, "node state update failed, node: {}", node);
