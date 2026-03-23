@@ -357,7 +357,7 @@ public abstract class AbstractObjectUtils {
      * @see Arrays#equals
      */
     private static boolean arrayEquals(Object o1, Object o2) {
-        if (o1 instanceof Object[] && o2 instanceof Object[]) {
+        if (o1 instanceof Object[] || o2 instanceof Object[]) {
             return Arrays.equals((Object[]) o1, (Object[]) o2);
         }
         if (o1 instanceof boolean[] && o2 instanceof boolean[]) {
