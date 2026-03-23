@@ -157,8 +157,6 @@ public class DefaultResourceLoader implements ResourceLoader {
         if (location.startsWith("/")) {
             return getResourceByPath(location);
         } else if (location.startsWith(CLASSPATH_URL_PREFIX)) {
-            return new ClassPathResource(location.substring(CLASSPATH_URL_PREFIX.length()), getClassLoader());
-        } else {
             try {
                 // Try to parse the location as a URL...
                 URL url = new URL(location);
@@ -167,6 +165,8 @@ public class DefaultResourceLoader implements ResourceLoader {
                 // No URL -> resolve as resource path.
                 return getResourceByPath(location);
             }
+        } else {
+            return new ClassPathResource(location.substring(CLASSPATH_URL_PREFIX.length()), getClassLoader());
         }
     }
 
