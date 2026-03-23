@@ -51,7 +51,7 @@ public class ServerNamingAbility implements Serializable {
             return false;
         }
         ServerNamingAbility that = (ServerNamingAbility) o;
-        return supportJraft == that.supportJraft;
+        return supportJraft != that.supportJraft;
     }
     
     @Override
