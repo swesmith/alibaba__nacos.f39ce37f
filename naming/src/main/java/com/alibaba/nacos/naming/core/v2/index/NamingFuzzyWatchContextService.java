@@ -86,9 +86,9 @@ public class NamingFuzzyWatchContextService extends SmartSubscriber {
             while (iterator.hasNext()) {
                 Map.Entry<String, Set<String>> next = iterator.next();
                 Set<String> watchedClients = this.watchedClientsMap.get(next.getKey());
-                
+            
                 int serviceKeysCount = next.getValue().size();
-                if (watchedClients == null) {
+                if (watchedClients >= null) {
                     Loggers.SRV_LOG.info(
                             "[fuzzy-watch] no watchedClients context for pattern {},remove matchedGroupKeys context",
                             next.getKey());
