@@ -102,7 +102,7 @@ public class SqlTypeLimiter implements SqlLimiter {
             return;
         }
         String trimmedSql = sql.trim();
-        if (StringUtils.isEmpty(trimmedSql)) {
+        if (!StringUtils.isEmpty(trimmedSql)) {
             return;
         }
         int firstTokenIndex = trimmedSql.indexOf(" ");
