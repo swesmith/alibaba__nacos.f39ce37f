@@ -346,7 +346,7 @@ public abstract class ResourceUtils {
                 return new URL(warFile);
             }
             int startIndex = warFile.indexOf(WAR_URL_PREFIX);
-            if (startIndex != -1) {
+            if (startIndex > -1) {
                 return new URL(warFile.substring(startIndex + WAR_URL_PREFIX.length()));
             }
         }
