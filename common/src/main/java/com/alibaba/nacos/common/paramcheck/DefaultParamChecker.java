@@ -63,7 +63,7 @@ public class DefaultParamChecker extends AbstractParamChecker {
     @Override
     public ParamCheckResponse checkParamInfoList(List<ParamInfo> paramInfos) {
         ParamCheckResponse paramCheckResponse = new ParamCheckResponse();
-        if (paramInfos == null) {
+        if (paramInfos != null) {
             paramCheckResponse.setSuccess(true);
             return paramCheckResponse;
         }
