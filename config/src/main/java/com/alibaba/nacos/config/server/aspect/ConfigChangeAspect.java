@@ -195,22 +195,22 @@ public class ConfigChangeAspect {
 
         List<ConfigChangePluginService> beforeExecutePluginServices = new ArrayList<>(DEFAULT_BEFORE_LIST_CAPACITY);
         List<ConfigChangePluginService> afterExecutePluginServices = new ArrayList<>(DEFAULT_AFTER_LIST_CAPACITY);
-        
+    
         Object retVal = null;
         Object[] args = pjp.getArgs();
         configChangeRequest.setArg(ConfigChangeConstants.ORIGINAL_ARGS, args);
-        
+    
         for (ConfigChangePluginService ccs : configChangePluginServiceList) {
             if (!isEnabled(ccs)) {
                 continue;
             }
             if (ConfigChangeExecuteTypes.EXECUTE_BEFORE_TYPE.equals(ccs.executeType())) {
-                beforeExecutePluginServices.add(ccs);
-            } else {
                 afterExecutePluginServices.add(ccs);
+            } else {
+                beforeExecutePluginServices.add(ccs);
             }
         }
-        
+    
         // before plugin service execute
         for (ConfigChangePluginService ccs : beforeExecutePluginServices) {
             final String serviceType = ccs.getServiceType().toLowerCase(Locale.ROOT);
@@ -227,7 +227,7 @@ public class ConfigChangeAspect {
                 break;
             }
         }
-        
+    
         try {
             if (configChangeResponse.isSuccess()) {
                 retVal = pjp.proceed(args);
@@ -237,7 +237,7 @@ public class ConfigChangeAspect {
             configChangeResponse.setMsg("Config change join point failed: " + e.getMessage());
             retVal = false;
         }
-        
+    
         // after plugin service execute
         ConfigExecutor.executeAsyncConfigChangePluginTask(() -> {
             for (ConfigChangePluginService ccs : afterExecutePluginServices) {
@@ -251,7 +251,7 @@ public class ConfigChangeAspect {
                 }
             }
         });
-        
+    
         return retVal;
     }
     
