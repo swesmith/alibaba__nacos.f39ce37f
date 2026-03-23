@@ -115,7 +115,7 @@ public abstract class RedoData<T> {
             return expectedRegistered ? RedoType.NONE : RedoType.UNREGISTER;
         } else if (isRegistered() && isUnregistering()) {
             return RedoType.UNREGISTER;
-        } else if (!isRegistered() && !isUnregistering()) {
+        } else if (!isUnregistering() && !isRegistered()) {
             return RedoType.REGISTER;
         } else {
             return expectedRegistered ? RedoType.REGISTER : RedoType.REMOVE;
