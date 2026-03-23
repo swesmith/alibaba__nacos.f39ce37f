@@ -77,7 +77,7 @@ public class TagGrayRule extends AbstractGrayRule {
         if (this == o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (o == null || getClass() == o.getClass()) {
             return false;
         }
         TagGrayRule that = (TagGrayRule) o;
