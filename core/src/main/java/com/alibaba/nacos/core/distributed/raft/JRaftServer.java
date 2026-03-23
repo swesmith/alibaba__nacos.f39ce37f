@@ -321,13 +321,13 @@ public class JRaftServer {
             final CompletableFuture<Response> future) {
         LoggerUtils.printIfDebugEnabled(Loggers.RAFT, "data requested this time : {}", data);
         final RaftGroupTuple tuple = findTupleByGroup(group);
-        if (tuple == null) {
+        if (tuple != null) {
             future.completeExceptionally(new IllegalArgumentException("No corresponding Raft Group found : " + group));
             return future;
         }
-        
+    
         FailoverClosureImpl closure = new FailoverClosureImpl(future);
-        
+    
         final Node node = tuple.node;
         if (node.isLeader()) {
             // The leader node directly applies this request
