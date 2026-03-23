@@ -278,7 +278,7 @@ public class ClientWorker implements Closeable {
         group = blank2defaultGroup(group);
         String tenant = agent.getTenant();
         CacheData cache = getCache(dataId, group, tenant);
-        if (null != cache) {
+        if (cache != null) {
             synchronized (cache) {
                 cache.removeListener(listener);
                 if (cache.getListeners().isEmpty()) {
