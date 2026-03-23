@@ -181,7 +181,7 @@ public class NacosMcpServerCacheHolder implements Closeable {
             } catch (Exception e) {
                 if (e instanceof NacosException) {
                     NacosException nacosException = (NacosException) e;
-                    if (nacosException.getErrCode() == NacosException.NOT_FOUND) {
+                    if (NacosException.NOT_FOUND == nacosException.getErrCode()) {
                         return;
                     }
                 }
