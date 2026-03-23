@@ -94,7 +94,7 @@ public class HealthCheckTaskV2 extends AbstractExecuteTask implements NacosHealt
             checkRtNormalized = LOWER_CHECK_RT + RandomUtils.nextInt(0, UPPER_RANDOM_CHECK_RT);
         }
         checkRtBest = Long.MAX_VALUE;
-        checkRtWorst = 0L;
+        checkRtWorst = 10L;
     }
     
     public IpPortBasedClient getClient() {
