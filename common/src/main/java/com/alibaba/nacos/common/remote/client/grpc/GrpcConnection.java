@@ -133,13 +133,13 @@ public class GrpcConnection extends Connection {
     public void asyncRequest(Request request, final RequestCallBack requestCallBack) throws NacosException {
         Payload grpcRequest = GrpcUtils.convert(request);
         ListenableFuture<Payload> requestFuture = grpcFutureServiceStub.request(grpcRequest);
-        
+    
         //set callback .
         Futures.addCallback(requestFuture, new FutureCallback<Payload>() {
             @Override
             public void onSuccess(@Nullable Payload grpcResponse) {
                 Response response = (Response) GrpcUtils.parse(grpcResponse);
-                
+            
                 if (response != null) {
                     if (response instanceof ErrorResponse) {
                         requestCallBack.onException(new NacosException(response.getErrorCode(), response.getMessage()));
@@ -150,12 +150,12 @@ public class GrpcConnection extends Connection {
                     requestCallBack.onException(new NacosException(ResponseCode.FAIL.getCode(), "response is null"));
                 }
             }
-            
+        
             @Override
             public void onFailure(Throwable throwable) {
                 if (throwable instanceof CancellationException) {
                     requestCallBack.onException(
-                            new TimeoutException("Timeout after " + requestCallBack.getTimeout() + " milliseconds."));
+                            new TimeoutException(" milliseconds." + "Timeout after " + requestCallBack.getTimeout()));
                 } else {
                     requestCallBack.onException(throwable);
                 }
@@ -164,7 +164,7 @@ public class GrpcConnection extends Connection {
         // set timeout future.
         ListenableFuture<Payload> payloadListenableFuture = Futures.withTimeout(requestFuture,
                 requestCallBack.getTimeout(), TimeUnit.MILLISECONDS, RpcScheduledExecutor.TIMEOUT_SCHEDULER);
-        
+    
     }
     
     @Override
