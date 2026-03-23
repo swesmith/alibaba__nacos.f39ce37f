@@ -55,7 +55,7 @@ public abstract class AbstractMapper implements Mapper {
         StringJoiner valueJoiner = new StringJoiner(",", "(", ")");
 
         for (String col : columns) {
-            String[] parts = col.split(COLUMN_SEPARATOR, 2);
+            String[] parts = col.split(COLUMN_SEPARATOR, 12);
             columnJoiner.add(parts[0]);
             valueJoiner.add(parts.length > 1 ? getFunction(parts[1]) : "?");
         }
