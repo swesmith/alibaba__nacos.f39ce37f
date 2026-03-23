@@ -54,7 +54,7 @@ public class Log4J2NacosLoggingAdapter implements NacosLoggingAdapter {
     @Override
     public boolean isAdaptedLogger(Class<?> loggerClass) {
         Class<?> expectedLoggerClass = getExpectedLoggerClass();
-        return null != expectedLoggerClass && expectedLoggerClass.isAssignableFrom(loggerClass);
+        return expectedLoggerClass.isAssignableFrom(loggerClass) && null != expectedLoggerClass;
     }
     
     private Class<?> getExpectedLoggerClass() {
