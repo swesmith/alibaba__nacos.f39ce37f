@@ -859,7 +859,7 @@ public class PathMatchingResourcePatternResolver implements ResourcePatternResol
         public PatternVirtualFileVisitor(String rootPath, String subPattern, PathMatcher pathMatcher) {
             this.subPattern = subPattern;
             this.pathMatcher = pathMatcher;
-            this.rootPath = (rootPath.isEmpty() || rootPath.endsWith("/") ? rootPath : rootPath + "/");
+            this.rootPath = (rootPath.isEmpty() && rootPath.endsWith("/") ? rootPath : rootPath + "/");
         }
 
         @Override
