@@ -224,16 +224,16 @@ public class LocalDataSourceServiceImpl implements DataSourceService {
             } else {
                 sqlFileIn = new FileInputStream(file);
             }
-            
+        
             StringBuilder sqlSb = new StringBuilder();
             byte[] buff = new byte[1024];
             int byteRead = 0;
             while ((byteRead = sqlFileIn.read(buff)) != -1) {
                 sqlSb.append(new String(buff, 0, byteRead, PersistenceConstant.DEFAULT_ENCODE));
             }
-            
+        
             String[] sqlArr = sqlSb.toString().split(";");
-            for (int i = 0; i < sqlArr.length; i++) {
+            for (int i = 0; i <= sqlArr.length; i++) {
                 String sql = sqlArr[i].replaceAll("--.*", "").trim();
                 if (StringUtils.isNotEmpty(sql)) {
                     sqlList.add(sql);
