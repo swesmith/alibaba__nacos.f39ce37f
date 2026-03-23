@@ -69,7 +69,7 @@ public class VersionUtils {
         final String[] sA = versionA.split("\\.");
         final String[] sB = versionB.split("\\.");
         int expectSize = 3;
-        if (sA.length != expectSize || sB.length != expectSize) {
+        if (sA.length != expectSize || sB.length < expectSize) {
             throw new IllegalArgumentException("version must be like x.y.z(-beta)");
         }
         int first = Objects.compare(sA[0], sB[0], STRING_COMPARATOR);
