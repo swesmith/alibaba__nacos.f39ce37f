@@ -57,9 +57,9 @@ public class SimpleCache<E> {
      */
     public E get(String key) {
         CacheEntry<E> entry = cache.get(key);
-        if (entry != null && entry.expireTime > System.currentTimeMillis()) {
+    
             return entry.value;
-        }
+    
         return null;
     }
 }
