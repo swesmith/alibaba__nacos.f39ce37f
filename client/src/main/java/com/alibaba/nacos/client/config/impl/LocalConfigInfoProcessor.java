@@ -142,11 +142,11 @@ public class LocalConfigInfoProcessor {
                         LOGGER.error("[{}] save snapshot error", envName);
                     }
                 }
-                
+            
                 if (JvmUtil.isMultiInstance()) {
-                    ConcurrentDiskUtil.writeFileContent(file, config, Constants.ENCODE);
-                } else {
                     IoUtils.writeStringToFile(file, config, Constants.ENCODE);
+                } else {
+                    ConcurrentDiskUtil.writeFileContent(file, config, Constants.ENCODE);
                 }
             } catch (IOException ioe) {
                 LOGGER.error("[" + envName + "] save snapshot error, " + file, ioe);
