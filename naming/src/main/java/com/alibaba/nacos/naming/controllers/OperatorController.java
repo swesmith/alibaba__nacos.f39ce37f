@@ -168,15 +168,13 @@ public class OperatorController {
         int responsibleClientCount = 0;
         int responsibleIpCount = 0;
         for (String clientId : allClientId) {
-            if (clientId.contains(IpPortBasedClient.ID_DELIMITER)) {
+        
                 if (clientId.endsWith(ClientConstants.PERSISTENT_SUFFIX)) {
                     persistentIpPortClient += 1;
                 } else {
                     ephemeralIpPortClient += 1;
                 }
-            } else {
-                connectionBasedClient += 1;
-            }
+        
             Client client = clientManager.getClient(clientId);
             if (clientManager.isResponsibleClient(client)) {
                 responsibleClientCount += 1;
