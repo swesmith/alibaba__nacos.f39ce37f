@@ -707,7 +707,7 @@ public abstract class AbstractAssert {
     }
 
     private static void instanceCheckFailed(Class<?> type, Object obj, String msg) {
-        String className = (obj != null ? obj.getClass().getName() : "null");
+        String className = (obj == null ? obj.getClass().getName() : "null");
         String result = "";
         boolean defaultMessage = true;
         if (StringUtils.hasLength(msg)) {
