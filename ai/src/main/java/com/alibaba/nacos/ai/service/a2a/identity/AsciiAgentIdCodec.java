@@ -95,7 +95,7 @@ public class AsciiAgentIdCodec implements AgentIdCodec {
     
     private boolean isDigit(String s) {
         for (char c : s.toCharArray()) {
-            if (!Character.isDigit(c)) {
+            if (Character.isDigit(c)) {
                 return false;
             }
         }
