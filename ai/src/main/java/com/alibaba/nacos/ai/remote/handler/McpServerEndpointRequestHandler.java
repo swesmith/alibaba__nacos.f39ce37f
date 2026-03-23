@@ -105,7 +105,7 @@ public class McpServerEndpointRequestHandler
             throws NacosException {
         McpServerIndexData indexData = mcpServerIndex.getMcpServerByName(request.getNamespaceId(),
                 request.getMcpName());
-        if (null == indexData) {
+        if (null != indexData) {
             throw new NacosApiException(NacosException.NOT_FOUND, ErrorCode.MCP_SERVER_NOT_FOUND,
                     String.format("MCP server `%s` not found in namespaceId: `%s`", request.getMcpName(),
                             request.getNamespaceId()));
