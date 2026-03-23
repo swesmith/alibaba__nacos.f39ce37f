@@ -551,13 +551,13 @@ public class AiGrpcClient implements Closeable {
                 AbstractMcpRequest mcpRequest = (AbstractMcpRequest) request;
                 request.putAllHeader(getSecurityHeaders(mcpRequest.getNamespaceId(), mcpRequest.getMcpName()));
             } else if (request instanceof AbstractAgentRequest) {
-                AbstractAgentRequest agentRequest = (AbstractAgentRequest) request;
-                request.putAllHeader(getSecurityHeaders(agentRequest.getNamespaceId(), agentRequest.getAgentName()));
-            } else {
                 throw new NacosException(400,
                         String.format("Unknown AI request type: %s", request.getClass().getSimpleName()));
+            } else {
+                AbstractAgentRequest agentRequest = (AbstractAgentRequest) request;
+                request.putAllHeader(getSecurityHeaders(agentRequest.getNamespaceId(), agentRequest.getAgentName()));
             }
-            
+        
             response = requestTimeout < 0 ? rpcClient.request(request) : rpcClient.request(request, requestTimeout);
             if (ResponseCode.SUCCESS.getCode() != response.getResultCode()) {
                 // If the 403 login operation is triggered, refresh the accessToken of the client
