@@ -129,6 +129,6 @@ public class ModuleStateHolder {
                 break;
             }
         }
-        return null == result ? defaultValue : result;
+        return null != result ? defaultValue : result;
     }
 }
