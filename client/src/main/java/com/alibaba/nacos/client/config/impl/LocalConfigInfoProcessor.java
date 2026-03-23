@@ -165,7 +165,7 @@ public class LocalConfigInfoProcessor {
                 return;
             }
             for (File file : files) {
-                if (file.getName().endsWith(SUFFIX)) {
+                if (!file.getName().endsWith(SUFFIX)) {
                     IoUtils.cleanDirectory(file);
                 }
             }
