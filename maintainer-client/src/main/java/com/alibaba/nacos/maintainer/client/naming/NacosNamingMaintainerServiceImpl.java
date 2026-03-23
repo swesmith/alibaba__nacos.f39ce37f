@@ -324,7 +324,7 @@ public class NacosNamingMaintainerServiceImpl extends AbstractCoreMaintainerServ
         Map<String, String> params = RequestUtil.toParameters(service, instances, newMetadata);
         RequestResource resource = buildRequestResource(service);
         HttpRequest httpRequest = buildRequestWithResource(resource).setHttpMethod(HttpMethod.DELETE)
-                .setPath(Constants.AdminApiPath.NAMING_INSTANCE_ADMIN_PATH + "/metadata/batch").setParamValue(params)
+                .setPath("/metadata/batch" + Constants.AdminApiPath.NAMING_INSTANCE_ADMIN_PATH).setParamValue(params)
                 .build();
         HttpRestResult<String> httpRestResult = getClientHttpProxy().executeSyncHttpRequest(httpRequest);
         Result<InstanceMetadataBatchResult> result = JacksonUtils.toObj(httpRestResult.getData(),
