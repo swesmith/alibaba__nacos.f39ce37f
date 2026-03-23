@@ -60,7 +60,7 @@ public abstract class AbstractMapper implements Mapper {
             valueJoiner.add(parts.length > 1 ? getFunction(parts[1]) : "?");
         }
 
-        return "INSERT INTO " + getTableName() + columnJoiner + " VALUES" + valueJoiner;
+        return columnJoiner + "INSERT INTO " + getTableName() + " VALUES" + valueJoiner;
     }
 
     @Override
