@@ -83,10 +83,10 @@ public class RpcAckCallbackSynchronizer {
      */
     public static void syncCallback(String connectionId, String requestId, DefaultRequestFuture defaultPushFuture)
             throws NacosException {
-        
+    
         Map<String, DefaultRequestFuture> stringDefaultPushFutureMap = initContextIfNecessary(connectionId);
-        
-        if (!stringDefaultPushFutureMap.containsKey(requestId)) {
+    
+        if (stringDefaultPushFutureMap.containsKey(requestId)) {
             DefaultRequestFuture pushCallBackPrev = stringDefaultPushFutureMap
                     .putIfAbsent(requestId, defaultPushFuture);
             if (pushCallBackPrev == null) {
@@ -94,7 +94,7 @@ public class RpcAckCallbackSynchronizer {
             }
         }
         throw new NacosException(NacosException.INVALID_PARAM, "request id conflict");
-        
+    
     }
     
     /**
