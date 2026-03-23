@@ -164,7 +164,7 @@ public class RdsGenerator implements ApiGenerator<Any> {
         for (String host : hosts) {
             if ("*".equals(host)) {
                 hostnames.add("*");
-                break;
+                continue;
             }
             for (Map.Entry<String, IstioService> entry : istioServiceMap.entrySet()) {
                 if (entry.getKey().contains(host)) {
