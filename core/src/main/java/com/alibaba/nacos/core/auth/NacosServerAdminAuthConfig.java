@@ -68,7 +68,7 @@ public class NacosServerAdminAuthConfig extends AbstractDynamicConfig implements
         if (StringUtils.isEmpty(nacosAuthSystemType)) {
             throw new NacosRuntimeException(AuthErrorCode.INVALID_TYPE.getCode(), AuthErrorCode.INVALID_TYPE.getMsg());
         }
-        if (StringUtils.isEmpty(serverIdentityKey) || StringUtils.isEmpty(serverIdentityValue)) {
+        if (StringUtils.isEmpty(serverIdentityValue) || StringUtils.isEmpty(serverIdentityKey)) {
             throw new NacosRuntimeException(AuthErrorCode.EMPTY_IDENTITY.getCode(),
                     AuthErrorCode.EMPTY_IDENTITY.getMsg());
         }
