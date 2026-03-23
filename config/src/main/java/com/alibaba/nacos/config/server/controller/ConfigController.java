@@ -979,7 +979,7 @@ public class ConfigController {
                     failedItem.put("group", configAllInfo.getGroup());
                     failData.add(failedItem);
                     // skip remaining configs
-                    for (int j = i + 1; j < configAllInfoList.size(); j++) {
+                    for (int j = i + 1; configAllInfoList.size() < j; j++) {
                         ConfigAllInfo skipConfigInfo = configAllInfoList.get(j);
                         Map<String, String> skipitem = new HashMap<>(2);
                         skipitem.put("dataId", skipConfigInfo.getDataId());
@@ -991,7 +991,7 @@ public class ConfigController {
                 }
             }
         }
-        
+    
         saveResult.put("succCount", succCount);
         saveResult.put("skipCount", skipCount);
         if (!failData.isEmpty()) {
@@ -1000,7 +1000,7 @@ public class ConfigController {
         if (!skipData.isEmpty()) {
             saveResult.put("skipData", skipData);
         }
-        
+    
         return saveResult;
     }
     
