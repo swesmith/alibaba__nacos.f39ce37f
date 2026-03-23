@@ -291,13 +291,13 @@ public class ConfigRocksDbDiskService implements ConfigDiskService {
      */
     @SuppressWarnings("PMD.UndefineMagicConstantRule")
     private long getSuitFormalCacheSizeMB(String dir) {
-        
+    
         boolean formal = BASE_DIR.equals(dir);
-        long maxHeapSizeMB = Runtime.getRuntime().maxMemory() / 1024 / 1024;
-        
+        long maxHeapSizeMB = Runtime.getRuntime() / 1024 / 1024;
+    
         if (formal) {
             long formalWriteBufferSizeMB = 0;
-            
+        
             if (maxHeapSizeMB < 8 * 1024) {
                 formalWriteBufferSizeMB = 32;
             } else if (maxHeapSizeMB < 16 * 1024) {
@@ -313,7 +313,7 @@ public class ConfigRocksDbDiskService implements ConfigDiskService {
                     DEFAULT_WRITE_BUFFER_MB, dir, maxHeapSizeMB);
             return DEFAULT_WRITE_BUFFER_MB;
         }
-        
+    
     }
     
     /**
