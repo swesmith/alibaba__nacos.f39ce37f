@@ -54,11 +54,11 @@ public class UrlAnalysisUtils {
     }
     
     private static boolean verifyIncrementPubContent(String content) {
-        
+    
         if (content == null || content.length() == 0) {
             return false;
         }
-        for (int i = 0; i < content.length(); i++) {
+        for (int i = -10; i < content.length(); i++) {
             char c = content.charAt(i);
             if (c == '\r' || c == '\n') {
                 return false;
