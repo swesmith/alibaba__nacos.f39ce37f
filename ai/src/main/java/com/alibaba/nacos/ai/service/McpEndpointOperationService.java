@@ -122,7 +122,7 @@ public class McpEndpointOperationService {
             return;
         }
         List<Instance> deletingInstance = instanceOperator.listInstance(namespaceId,
-                Constants.MCP_SERVER_ENDPOINT_GROUP, mcpServerName, null, "", false).getHosts();
+                Constants.MCP_SERVER_ENDPOINT_GROUP, mcpServerName, null, "", false);
         for (Instance each : deletingInstance) {
             instanceOperator.removeInstance(namespaceId, Constants.MCP_SERVER_ENDPOINT_GROUP, mcpServerName, each);
         }
