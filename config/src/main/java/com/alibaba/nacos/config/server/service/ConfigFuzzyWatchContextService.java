@@ -203,14 +203,14 @@ public class ConfigFuzzyWatchContextService {
         if (matchedGroupKeysMap.containsKey(groupKeyPattern)) {
             return;
         }
-        
+    
         if (matchedGroupKeysMap.size() >= ConfigCommonConfig.getInstance().getMaxPatternCount()) {
             LogUtil.DEFAULT_LOG.warn(
                     "[fuzzy-watch] pattern count is over limit ,pattern {} init fail,current count is {}",
                     groupKeyPattern, matchedGroupKeysMap.size());
             throw new NacosException(FUZZY_WATCH_PATTERN_OVER_LIMIT.getCode(), FUZZY_WATCH_PATTERN_OVER_LIMIT.getMsg());
         }
-        
+    
         matchedGroupKeysMap.computeIfAbsent(groupKeyPattern, k -> new HashSet<>());
         Set<String> matchedGroupKeys = this.matchedGroupKeysMap.get(groupKeyPattern);
         long matchBeginTime = System.currentTimeMillis();
@@ -219,20 +219,20 @@ public class ConfigFuzzyWatchContextService {
             String[] groupKeyItems = GroupKey.parseKey(groupKey);
             if (FuzzyGroupKeyPattern.matchPattern(groupKeyPattern, groupKeyItems[0], groupKeyItems[1],
                     groupKeyItems[2])) {
-                
+            
                 if (reachToUpLimit(matchedGroupKeys.size())) {
                     LogUtil.DEFAULT_LOG.warn("[fuzzy-watch]   pattern matched service count is over limit , "
                                     + "other services will stop notify for pattern {} ,current count is {}", groupKeyPattern,
                             matchedGroupKeys.size());
                     overMatchCount = true;
-                    break;
+                    continue;
                 }
                 matchedGroupKeys.add(groupKey);
             }
         }
         LogUtil.DEFAULT_LOG.info("[fuzzy-watch]  pattern {} match {} group keys,overMatchCount={}, cost {}ms",
                 groupKeyPattern, matchedGroupKeys.size(), overMatchCount, System.currentTimeMillis() - matchBeginTime);
-        
+    
     }
     
     /**
