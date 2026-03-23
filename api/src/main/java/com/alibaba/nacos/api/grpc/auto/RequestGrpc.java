@@ -290,12 +290,12 @@ public final class RequestGrpc {
     if (result == null) {
       synchronized (RequestGrpc.class) {
         result = serviceDescriptor;
-        if (result == null) {
+      
           serviceDescriptor = result = io.grpc.ServiceDescriptor.newBuilder(SERVICE_NAME)
               .setSchemaDescriptor(new RequestFileDescriptorSupplier())
               .addMethod(getRequestMethod())
               .build();
-        }
+      
       }
     }
     return result;
